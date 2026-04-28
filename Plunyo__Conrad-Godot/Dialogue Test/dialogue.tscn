@@ -1,0 +1,32 @@
+[gd_scene load_steps=3 format=3 uid="uid://cvf8hkkq3qdyn"]
+
+[ext_resource type="Texture2D" uid="uid://dqybgupkqd8ww" path="res://dialogue_box.png" id="1_178lo"]
+[ext_resource type="Script" path="res://dialogueplayer.gd" id="1_sygi1"]
+
+[node name="dialogue" type="CanvasLayer"]
+script = ExtResource("1_sygi1")
+
+[node name="NinePatchRect" type="NinePatchRect" parent="."]
+modulate = Color(0, 1, 1, 1)
+offset_left = 364.0
+offset_top = 479.0
+offset_right = 818.0
+offset_bottom = 605.0
+texture = ExtResource("1_178lo")
+region_rect = Rect2(4.71091, 3.37108, 22.5032, 24.3349)
+
+[node name="Name" type="RichTextLabel" parent="NinePatchRect"]
+modulate = Color(0, 0, 0, 1)
+layout_mode = 0
+offset_right = 66.0
+offset_bottom = 26.0
+text = "name"
+
+[node name="Chat" type="RichTextLabel" parent="NinePatchRect"]
+modulate = Color(0, 0, 0, 1)
+layout_mode = 0
+offset_left = 64.0
+offset_top = 40.0
+offset_right = 410.0
+offset_bottom = 95.0
+text = "chat"

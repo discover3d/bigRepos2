@@ -1,0 +1,139 @@
+[gd_scene load_steps=8 format=4 uid="uid://lm7me6dlsw4e"]
+
+[ext_resource type="Texture2D" uid="uid://cwws7aaxemado" path="res://assets/Tiles/spritesheet_tiles.png" id="1_hv740"]
+[ext_resource type="Script" path="res://scenes/rooms/torture_room.gd" id="1_jpnak"]
+[ext_resource type="PackedScene" uid="uid://cpfetsfh7tfv7" path="res://scenes/objects/entities/people/man.tscn" id="3_pnsfi"]
+[ext_resource type="Texture2D" uid="uid://comtg180ec1pd" path="res://assets/Background/skybox_sideClouds.png" id="5_7mgd5"]
+
+[sub_resource type="TileSetAtlasSource" id="TileSetAtlasSource_nt4it"]
+texture = ExtResource("1_hv740")
+texture_region_size = Vector2i(128, 128)
+0:0/0 = 0
+0:1/0 = 0
+1:2/0 = 0
+1:3/0 = 0
+2:3/0 = 0
+2:4/0 = 0
+3:4/0 = 0
+3:5/0 = 0
+4:5/0 = 0
+4:6/0 = 0
+5:6/0 = 0
+5:7/0 = 0
+6:7/0 = 0
+6:8/0 = 0
+7:8/0 = 0
+7:9/0 = 0
+8:9/0 = 0
+1:0/0 = 0
+1:1/0 = 0
+1:4/0 = 0
+1:5/0 = 0
+1:6/0 = 0
+1:7/0 = 0
+1:8/0 = 0
+1:9/0 = 0
+2:0/0 = 0
+2:1/0 = 0
+2:2/0 = 0
+2:5/0 = 0
+2:6/0 = 0
+2:7/0 = 0
+2:8/0 = 0
+2:9/0 = 0
+3:0/0 = 0
+3:1/0 = 0
+3:2/0 = 0
+3:3/0 = 0
+3:6/0 = 0
+3:7/0 = 0
+3:8/0 = 0
+3:9/0 = 0
+4:0/0 = 0
+4:1/0 = 0
+4:2/0 = 0
+4:3/0 = 0
+4:4/0 = 0
+4:7/0 = 0
+4:8/0 = 0
+4:9/0 = 0
+5:0/0 = 0
+5:1/0 = 0
+5:2/0 = 0
+5:3/0 = 0
+5:4/0 = 0
+5:5/0 = 0
+5:8/0 = 0
+5:9/0 = 0
+6:0/0 = 0
+6:1/0 = 0
+6:2/0 = 0
+6:3/0 = 0
+6:4/0 = 0
+6:5/0 = 0
+6:6/0 = 0
+6:9/0 = 0
+7:0/0 = 0
+7:1/0 = 0
+7:2/0 = 0
+7:3/0 = 0
+7:4/0 = 0
+7:4/0/physics_layer_0/polygon_0/points = PackedVector2Array(-64, -64, 64, -64, 64, 64, -64, 64)
+7:5/0 = 0
+7:5/0/physics_layer_0/polygon_0/points = PackedVector2Array(-64, -64, 64, -64, 64, 64, -64, 64)
+7:6/0 = 0
+7:7/0 = 0
+8:0/0 = 0
+8:1/0 = 0
+8:2/0 = 0
+8:3/0 = 0
+8:4/0 = 0
+8:5/0 = 0
+8:6/0 = 0
+8:7/0 = 0
+8:8/0 = 0
+0:4/0 = 0
+0:5/0 = 0
+0:6/0 = 0
+0:7/0 = 0
+0:8/0 = 0
+0:9/0 = 0
+0:2/0 = 0
+0:3/0 = 0
+
+[sub_resource type="TileSet" id="TileSet_bjh78"]
+tile_size = Vector2i(128, 128)
+physics_layer_0/collision_layer = 1
+sources/0 = SubResource("TileSetAtlasSource_nt4it")
+
+[sub_resource type="CircleShape2D" id="CircleShape2D_4u6kv"]
+radius = 0.0
+
+[node name="TortureRoom" type="Node2D"]
+script = ExtResource("1_jpnak")
+
+[node name="Background" type="Sprite2D" parent="."]
+modulate = Color(0.695503, 0.695503, 0.695503, 1)
+position = Vector2(576.75, 321.75)
+scale = Vector2(2.25049, 1.26023)
+texture = ExtResource("5_7mgd5")
+
+[node name="Map" type="TileMapLayer" parent="."]
+position = Vector2(0, 1)
+scale = Vector2(0.6, 0.6)
+tile_map_data = PackedByteArray("AAAAAAcAAAAHAAQAAAAAAAgAAAAHAAUAAAABAAcAAAAHAAQAAAABAAgAAAAHAAUAAAACAAcAAAAHAAQAAAACAAgAAAAHAAUAAAADAAcAAAAHAAQAAAADAAgAAAAHAAUAAAAEAAcAAAAHAAQAAAAEAAgAAAAHAAUAAAAFAAcAAAAHAAQAAAAFAAgAAAAHAAUAAAAGAAcAAAAHAAQAAAAGAAgAAAAHAAUAAAAHAAcAAAAHAAQAAAAHAAgAAAAHAAUAAAAIAAcAAAAHAAQAAAAIAAgAAAAHAAUAAAAJAAcAAAAHAAQAAAAJAAgAAAAHAAUAAAAKAAcAAAAHAAQAAAAKAAgAAAAHAAUAAAALAAcAAAAHAAQAAAALAAgAAAAHAAUAAAAMAAcAAAAHAAQAAAAMAAgAAAAHAAUAAAANAAcAAAAHAAQAAAANAAgAAAAHAAUAAAAOAAcAAAAHAAQAAAAOAAgAAAAHAAUAAAA=")
+tile_set = SubResource("TileSet_bjh78")
+
+[node name="Objects" type="Node2D" parent="."]
+
+[node name="Man" parent="Objects" instance=ExtResource("3_pnsfi")]
+position = Vector2(556, 150)
+rotation = 2.07708
+
+[node name="Selector" type="Area2D" parent="."]
+
+[node name="Collision" type="CollisionShape2D" parent="Selector"]
+shape = SubResource("CircleShape2D_4u6kv")
+
+[connection signal="body_entered" from="Selector" to="." method="_on_selector_body_entered"]
+[connection signal="body_exited" from="Selector" to="." method="_on_selector_body_exited"]

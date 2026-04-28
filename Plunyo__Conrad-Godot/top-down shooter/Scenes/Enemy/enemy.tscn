@@ -1,0 +1,170 @@
+[gd_scene load_steps=10 format=3 uid="uid://bprk40a6ngoy4"]
+
+[ext_resource type="Texture2D" uid="uid://dfrn0b003alln" path="res://Assets/Enemy.png" id="3_n6pmv"]
+
+[sub_resource type="GDScript" id="GDScript_6p3p2"]
+script/source = "extends CharacterBody2D
+
+var movement_speed = 200.0
+var stop_distance = 20.0 # The distance at which the follower stops moving towards the target
+var target = null
+
+@onready var navigation_agent = $NavigationAgent
+
+func _ready():
+	call_deferred(\"nav_setup\")
+
+func nav_setup():
+	await get_tree().physics_frame
+
+	if target:
+		navigation_agent.target_position = target.global_position
+
+func _physics_process(delta):
+	if target:
+		navigation_agent.target_position = target.global_position
+
+	if navigation_agent.is_navigation_finished():
+		return
+
+	var curr_agent_pos = global_position
+	var next_path_position = navigation_agent.get_next_path_position()
+
+	velocity = curr_agent_pos.direction_to(next_path_position) * movement_speed
+
+	move_and_slide()
+
+func _on_detection_range_body_entered(body):
+	if body.is_in_group(\"Player\"):
+		target = body
+
+
+func _on_detection_range_body_exited(body):
+	if body.is_in_group(\"Player\"):
+		target = null
+"
+
+[sub_resource type="Shader" id="Shader_ce8hd"]
+code = "shader_type canvas_item;
+
+uniform vec4 flash_color : source_color;
+uniform float flash_value : hint_range(0.0, 1.0, 0.1) = 0;
+
+void fragment() {
+    vec4 texture_color = texture(TEXTURE, UV);
+    COLOR = mix(texture_color, flash_color, flash_value);
+    COLOR.a = texture_color.a;
+}"
+
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_c5fvh"]
+resource_local_to_scene = true
+shader = SubResource("Shader_ce8hd")
+shader_parameter/flash_color = Color(1, 1, 1, 1)
+shader_parameter/flash_value = 0.0
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_lc0vb"]
+size = Vector2(40, 40)
+
+[sub_resource type="CircleShape2D" id="CircleShape2D_yar38"]
+radius = 400.0
+
+[sub_resource type="Animation" id="Animation_hf2up"]
+length = 0.001
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("Sprite:material:shader_parameter/flash_value")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 0,
+"values": [0.0]
+}
+tracks/1/type = "value"
+tracks/1/imported = false
+tracks/1/enabled = true
+tracks/1/path = NodePath(".:modulate")
+tracks/1/interp = 1
+tracks/1/loop_wrap = true
+tracks/1/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 0,
+"values": [Color(1, 1, 1, 1)]
+}
+
+[sub_resource type="Animation" id="Animation_kslew"]
+resource_name = "die"
+length = 0.3
+step = 0.01
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("Sprite:material:shader_parameter/flash_value")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0, 0.11, 0.21),
+"transitions": PackedFloat32Array(1, 1, 1),
+"update": 0,
+"values": [0.0, 1.0, 0.0]
+}
+tracks/1/type = "value"
+tracks/1/imported = false
+tracks/1/enabled = true
+tracks/1/path = NodePath(".:modulate")
+tracks/1/interp = 1
+tracks/1/loop_wrap = true
+tracks/1/keys = {
+"times": PackedFloat32Array(0.21, 0.3),
+"transitions": PackedFloat32Array(1, 1),
+"update": 0,
+"values": [Color(1, 1, 1, 1), Color(1, 1, 1, 0)]
+}
+
+[sub_resource type="AnimationLibrary" id="AnimationLibrary_ijeul"]
+_data = {
+"RESET": SubResource("Animation_hf2up"),
+"die": SubResource("Animation_kslew")
+}
+
+[node name="Enemy" type="CharacterBody2D" groups=["Enemy"]]
+collision_layer = 4
+collision_mask = 7
+script = SubResource("GDScript_6p3p2")
+
+[node name="Sprite" type="Sprite2D" parent="."]
+material = SubResource("ShaderMaterial_c5fvh")
+scale = Vector2(0.5, 0.5)
+texture = ExtResource("3_n6pmv")
+
+[node name="Collider" type="CollisionShape2D" parent="."]
+shape = SubResource("RectangleShape2D_lc0vb")
+
+[node name="DetectionRange" type="Area2D" parent="."]
+collision_layer = 4
+collision_mask = 2
+
+[node name="Collider" type="CollisionShape2D" parent="DetectionRange"]
+shape = SubResource("CircleShape2D_yar38")
+
+[node name="Animations" type="AnimationPlayer" parent="."]
+libraries = {
+"": SubResource("AnimationLibrary_ijeul")
+}
+
+[node name="NavigationAgent" type="NavigationAgent2D" parent="."]
+path_desired_distance = 0.1
+navigation_layers = 7
+avoidance_enabled = true
+debug_enabled = true
+
+[node name="Timer" type="Timer" parent="."]
+wait_time = 0.5
+autostart = true
+
+[connection signal="body_entered" from="DetectionRange" to="." method="_on_detection_range_body_entered"]
+[connection signal="body_exited" from="DetectionRange" to="." method="_on_detection_range_body_exited"]
+[connection signal="timeout" from="Timer" to="." method="_on_timer_timeout"]

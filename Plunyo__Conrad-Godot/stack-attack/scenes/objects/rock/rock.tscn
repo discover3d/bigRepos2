@@ -1,0 +1,17 @@
+[gd_scene load_steps=3 format=3 uid="uid://b3h00pie8w5nc"]
+
+[ext_resource type="Texture2D" uid="uid://cqgmn7xp8htc7" path="res://scenes/objects/rock/rock.png" id="1_7wdia"]
+
+[sub_resource type="PhysicsMaterial" id="PhysicsMaterial_k3ylp"]
+bounce = 0.1
+
+[node name="Rock" type="RigidBody2D"]
+mass = 2.0
+physics_material_override = SubResource("PhysicsMaterial_k3ylp")
+
+[node name="Rock" type="Sprite2D" parent="."]
+scale = Vector2(0.2, 0.2)
+texture = ExtResource("1_7wdia")
+
+[node name="Collider" type="CollisionPolygon2D" parent="."]
+polygon = PackedVector2Array(-3, -45, 11, -40, 16, -35, 24, -20, 38, -7, 45, 24, 28, 44, -16, 45, -32, 38, -41, 29, -45, 20, -42, 6, -31, -18, -6, -44)

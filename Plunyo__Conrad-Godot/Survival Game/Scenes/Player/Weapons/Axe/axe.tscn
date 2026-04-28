@@ -1,0 +1,74 @@
+[gd_scene load_steps=8 format=3 uid="uid://ipsmjprsjf57"]
+
+[ext_resource type="Script" path="res://Scenes/Player/Weapons/Axe/axe.gd" id="1_y4ded"]
+
+[sub_resource type="CylinderMesh" id="CylinderMesh_ik0n4"]
+top_radius = 0.15
+bottom_radius = 0.15
+height = 2.5
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_2vkkq"]
+albedo_color = Color(0.207631, 0.148717, 1.20327e-08, 1)
+
+[sub_resource type="PrismMesh" id="PrismMesh_gufex"]
+size = Vector3(0.5, 0.7, 0.5)
+
+[sub_resource type="ConvexPolygonShape3D" id="ConvexPolygonShape3D_ilcna"]
+points = PackedVector3Array(0.248476, -0.345732, -0.248495, 0.0100028, 0.321992, 0.231432, -0.0100209, 0.321942, 0.231396, 0.248476, -0.345732, 0.248495, -0.248457, -0.345678, 0.248456, -0.248457, -0.345678, -0.248456, 0.0100028, 0.321992, -0.231432, -0.0100209, 0.321942, -0.231396)
+
+[sub_resource type="Animation" id="Animation_cw0bm"]
+resource_name = "Hit"
+length = 0.6
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath(".:rotation")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0, 0.3, 0.6),
+"transitions": PackedFloat32Array(1, 1, 1),
+"update": 0,
+"values": [Vector3(0, 0, 0), Vector3(-2.0944, 1.0472, 0), Vector3(0, 0, 0)]
+}
+
+[sub_resource type="AnimationLibrary" id="AnimationLibrary_l2lh8"]
+_data = {
+"Hit": SubResource("Animation_cw0bm")
+}
+
+[node name="Axe" type="Node3D"]
+transform = Transform3D(0.459627, -0.379813, 0.0669714, 0, 0.104189, 0.590885, -0.385673, -0.452644, 0.0798134, 0, -0.25, 0)
+script = ExtResource("1_y4ded")
+
+[node name="Mesh" type="Node3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -0.25, 0)
+
+[node name="Handle" type="MeshInstance3D" parent="Mesh"]
+transform = Transform3D(-1, -1.50996e-07, 0, 1.50996e-07, -1, 0, 0, 0, 1, 0, 1.73962, 0)
+cast_shadow = 0
+mesh = SubResource("CylinderMesh_ik0n4")
+skeleton = NodePath("")
+surface_material_override/0 = SubResource("StandardMaterial3D_2vkkq")
+
+[node name="Blade" type="MeshInstance3D" parent="Mesh"]
+transform = Transform3D(1, 0, 0, 0, -4.37114e-08, 1, 0, -1, -4.37114e-08, 0, 2.55962, -0.15)
+cast_shadow = 0
+mesh = SubResource("PrismMesh_gufex")
+skeleton = NodePath("")
+
+[node name="HitRange" type="Area3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.65962, 0)
+collision_layer = 4
+collision_mask = 5
+
+[node name="Collider" type="CollisionShape3D" parent="HitRange"]
+transform = Transform3D(1, 0, 0, 0, -4.37114e-08, 1, 0, -1, -4.37114e-08, 0, 1.65, -0.15)
+shape = SubResource("ConvexPolygonShape3D_ilcna")
+
+[node name="Animations" type="AnimationPlayer" parent="."]
+libraries = {
+"": SubResource("AnimationLibrary_l2lh8")
+}
+
+[connection signal="body_entered" from="HitRange" to="." method="_on_hit_range_body_entered"]

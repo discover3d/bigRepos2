@@ -1,0 +1,152 @@
+[gd_scene load_steps=20 format=3 uid="uid://hvgfh1716m42"]
+
+[ext_resource type="Texture2D" uid="uid://bvaoht4arthhm" path="res://assets/player/run.png" id="1_qulb2"]
+[ext_resource type="Script" path="res://scenes/player/player.gd" id="1_ror2q"]
+[ext_resource type="Texture2D" uid="uid://ikxvx2rvkngk" path="res://assets/player/dash.png" id="2_2wx4w"]
+[ext_resource type="Script" path="res://scenes/state/state_machine.gd" id="3_75j0m"]
+[ext_resource type="Script" path="res://scenes/player/states/player_moving.gd" id="4_m0wr8"]
+[ext_resource type="Script" path="res://scenes/player/states/player_dashing.gd" id="5_e887i"]
+[ext_resource type="PackedScene" uid="uid://ce1p5ahco4i44" path="res://scenes/player/dash/player_dash_effect.tscn" id="7_5oabm"]
+
+[sub_resource type="Gradient" id="Gradient_3uj0n"]
+offsets = PackedFloat32Array(0.133333, 1)
+colors = PackedColorArray(1, 1, 1, 1, 0, 0, 0, 0)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_yopq7"]
+atlas = ExtResource("2_2wx4w")
+region = Rect2(0, 0, 8, 8)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_8m74y"]
+atlas = ExtResource("2_2wx4w")
+region = Rect2(8, 0, 8, 8)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_54ihe"]
+atlas = ExtResource("2_2wx4w")
+region = Rect2(16, 0, 8, 8)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_et84r"]
+atlas = ExtResource("2_2wx4w")
+region = Rect2(24, 0, 8, 8)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_qh0nc"]
+atlas = ExtResource("2_2wx4w")
+region = Rect2(32, 0, 8, 8)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_iljdd"]
+atlas = ExtResource("2_2wx4w")
+region = Rect2(40, 0, 8, 8)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_7bxbu"]
+atlas = ExtResource("2_2wx4w")
+region = Rect2(48, 0, 8, 8)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_nl18a"]
+atlas = ExtResource("2_2wx4w")
+region = Rect2(56, 0, 8, 8)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_wbb28"]
+atlas = ExtResource("1_qulb2")
+region = Rect2(0, 0, 8, 8)
+
+[sub_resource type="SpriteFrames" id="SpriteFrames_64yta"]
+animations = [{
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_yopq7")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_8m74y")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_54ihe")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_et84r")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_qh0nc")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_iljdd")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_7bxbu")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_nl18a")
+}],
+"loop": false,
+"name": &"dash",
+"speed": 20.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_wbb28")
+}],
+"loop": true,
+"name": &"default",
+"speed": 15.0
+}]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_jq6m3"]
+size = Vector2(64, 64)
+
+[node name="Player" type="CharacterBody2D" groups=["Player"]]
+z_index = 2
+collision_layer = 2
+script = ExtResource("1_ror2q")
+
+[node name="TrailParticles" type="CPUParticles2D" parent="."]
+emitting = false
+amount = 10
+emission_shape = 3
+emission_rect_extents = Vector2(30, 20)
+spread = 180.0
+gravity = Vector2(0, 0)
+angle_min = -720.0
+angle_max = 720.0
+scale_amount_min = 10.0
+scale_amount_max = 20.0
+color = Color(0.560955, 0.560955, 0.560955, 1)
+color_ramp = SubResource("Gradient_3uj0n")
+
+[node name="AnimatedSprite" type="AnimatedSprite2D" parent="."]
+scale = Vector2(16, 16)
+sprite_frames = SubResource("SpriteFrames_64yta")
+animation = &"dash"
+frame = 7
+frame_progress = 1.0
+
+[node name="Collider" type="CollisionShape2D" parent="."]
+shape = SubResource("RectangleShape2D_jq6m3")
+
+[node name="Camera" type="Camera2D" parent="."]
+zoom = Vector2(0.6, 0.6)
+
+[node name="StateMachine" type="Node" parent="." node_paths=PackedStringArray("initial_state")]
+script = ExtResource("3_75j0m")
+initial_state = NodePath("PlayerMove")
+
+[node name="PlayerMove" type="Node" parent="StateMachine" node_paths=PackedStringArray("player")]
+script = ExtResource("4_m0wr8")
+player = NodePath("../..")
+
+[node name="PlayerDashing" type="Node" parent="StateMachine" node_paths=PackedStringArray("player")]
+script = ExtResource("5_e887i")
+player = NodePath("../..")
+dash_effect = ExtResource("7_5oabm")
+
+[node name="DashTimer" type="Timer" parent="StateMachine/PlayerDashing"]
+one_shot = true
+
+[node name="DashEffectTimer" type="Timer" parent="StateMachine/PlayerDashing"]
+wait_time = 0.05
+
+[node name="DashCooldownTimer" type="Timer" parent="StateMachine/PlayerDashing"]
+unique_name_in_owner = true
+wait_time = 0.8
+one_shot = true
+
+[connection signal="animation_finished" from="AnimatedSprite" to="." method="_on_animated_sprite_animation_finished"]
+[connection signal="timeout" from="StateMachine/PlayerDashing/DashEffectTimer" to="StateMachine/PlayerDashing" method="_on_dash_effect_timer_timeout"]
+[connection signal="timeout" from="StateMachine/PlayerDashing/DashCooldownTimer" to="StateMachine/PlayerMove" method="_on_dash_cooldown_timer_timeout"]

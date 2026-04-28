@@ -1,0 +1,41 @@
+[gd_scene load_steps=6 format=3 uid="uid://c03pcwi1q3l1a"]
+
+[ext_resource type="Script" path="res://Scenes/Objects/Rock/rock.gd" id="1_6rmck"]
+
+[sub_resource type="PhysicsMaterial" id="PhysicsMaterial_i6eul"]
+friction = 10000.0
+
+[sub_resource type="PrismMesh" id="PrismMesh_lrk4j"]
+size = Vector3(0.5, 0.7, 0.5)
+
+[sub_resource type="ConvexPolygonShape3D" id="ConvexPolygonShape3D_kh72i"]
+points = PackedVector3Array(-0.25, -0.25, -0.25, 0.00732584, 0.235348, 0.235348, 0.0367606, 0.176479, 0.235305, -0.25, -0.25, 0.25, 0.25, -0.25, -0.25, -0.00732584, 0.235348, -0.235348, 0.25, -0.25, 0.25, -0.00732584, 0.235348, 0.235348, 0.00732584, 0.235348, -0.235348)
+
+[sub_resource type="BoxMesh" id="BoxMesh_07ay4"]
+size = Vector3(0.1, 0.1, 0.1)
+
+[node name="Rock" type="RigidBody3D" groups=["Rock"]]
+collision_layer = 4
+collision_mask = 7
+mass = 15.0
+physics_material_override = SubResource("PhysicsMaterial_i6eul")
+script = ExtResource("1_6rmck")
+
+[node name="Shape" type="MeshInstance3D" parent="."]
+mesh = SubResource("PrismMesh_lrk4j")
+
+[node name="Collider" type="CollisionShape3D" parent="."]
+shape = SubResource("ConvexPolygonShape3D_kh72i")
+
+[node name="BreakParticles" type="CPUParticles3D" parent="."]
+emitting = false
+amount = 40
+lifetime = 0.2
+one_shot = true
+mesh = SubResource("BoxMesh_07ay4")
+spread = 180.0
+gravity = Vector3(0, -9.87, 0)
+initial_velocity_min = 1.0
+initial_velocity_max = 3.0
+
+[connection signal="finished" from="BreakParticles" to="." method="_on_break_particles_finished"]

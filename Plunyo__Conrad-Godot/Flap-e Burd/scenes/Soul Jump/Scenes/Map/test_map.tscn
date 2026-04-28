@@ -1,0 +1,24 @@
+[gd_scene load_steps=3 format=3 uid="uid://bp0puai7df3i2"]
+
+[ext_resource type="PackedScene" uid="uid://dnu3yr85ghkan" path="res://Scenes/Player/player.tscn" id="1_tv4bw"]
+[ext_resource type="PackedScene" uid="uid://bhnqa0hvh4od3" path="res://Scenes/Player/corpse.tscn" id="2_csblt"]
+
+[node name="TestMap" type="Node2D"]
+
+[node name="Player" parent="." instance=ExtResource("1_tv4bw")]
+position = Vector2(18, -244)
+
+[node name="Corpse" parent="." instance=ExtResource("2_csblt")]
+position = Vector2(-97, -131)
+
+[node name="Corpse2" parent="." instance=ExtResource("2_csblt")]
+position = Vector2(24, -236)
+
+[node name="Corpse3" parent="." instance=ExtResource("2_csblt")]
+position = Vector2(-118, 18)
+
+[node name="Corpse4" parent="." instance=ExtResource("2_csblt")]
+position = Vector2(300, -300)
+
+[node name="Corpse5" parent="." instance=ExtResource("2_csblt")]
+position = Vector2(-6, 174)

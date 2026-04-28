@@ -1,0 +1,122 @@
+[gd_scene load_steps=16 format=3 uid="uid://b4cr45dtqaoof"]
+
+[ext_resource type="Script" path="res://scenes/umbrella.gd" id="1_jt8k7"]
+[ext_resource type="Texture2D" uid="uid://l8sqpwq0ebqn" path="res://assets/sprite-sheets/umbrella-sheet.png" id="1_sgnuy"]
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_d5pgc"]
+atlas = ExtResource("1_sgnuy")
+region = Rect2(0, 168, 64, 56)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_jig74"]
+atlas = ExtResource("1_sgnuy")
+region = Rect2(64, 168, 64, 56)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_vws2g"]
+atlas = ExtResource("1_sgnuy")
+region = Rect2(128, 168, 64, 56)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_c5gpy"]
+atlas = ExtResource("1_sgnuy")
+region = Rect2(0, 0, 64, 56)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_xcjj4"]
+atlas = ExtResource("1_sgnuy")
+region = Rect2(64, 0, 64, 56)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_2fsmn"]
+atlas = ExtResource("1_sgnuy")
+region = Rect2(128, 0, 64, 56)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_xm651"]
+atlas = ExtResource("1_sgnuy")
+region = Rect2(0, 56, 64, 56)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_41go6"]
+atlas = ExtResource("1_sgnuy")
+region = Rect2(64, 56, 64, 56)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_am4vf"]
+atlas = ExtResource("1_sgnuy")
+region = Rect2(128, 56, 64, 56)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_a04p5"]
+atlas = ExtResource("1_sgnuy")
+region = Rect2(0, 112, 64, 56)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_ygom3"]
+atlas = ExtResource("1_sgnuy")
+region = Rect2(64, 112, 64, 56)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_y8stn"]
+atlas = ExtResource("1_sgnuy")
+region = Rect2(128, 112, 64, 56)
+
+[sub_resource type="SpriteFrames" id="SpriteFrames_fnrh1"]
+animations = [{
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_d5pgc")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_jig74")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_vws2g")
+}],
+"loop": true,
+"name": &"closer",
+"speed": 5.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_c5gpy")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_xcjj4")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_2fsmn")
+}],
+"loop": true,
+"name": &"still",
+"speed": 5.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_xm651")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_41go6")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_am4vf")
+}],
+"loop": true,
+"name": &"sway_left",
+"speed": 5.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_a04p5")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_ygom3")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_y8stn")
+}],
+"loop": true,
+"name": &"sway_right",
+"speed": 5.0
+}]
+
+[node name="Umbrella" type="Node2D"]
+position = Vector2(0, 61)
+scale = Vector2(7, 7)
+script = ExtResource("1_jt8k7")
+
+[node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="."]
+position = Vector2(9.14286, -10.4286)
+sprite_frames = SubResource("SpriteFrames_fnrh1")
+animation = &"sway_left"
+frame_progress = 0.898519

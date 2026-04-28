@@ -1,0 +1,109 @@
+[gd_scene load_steps=11 format=3 uid="uid://cujl6frmhafls"]
+
+[ext_resource type="Script" path="res://scripts/Bird.gd" id="1_7qhk5"]
+[ext_resource type="Texture2D" uid="uid://uvib5auu184o" path="res://assets/sprites/redbird-downflap.png" id="1_a6sdw"]
+[ext_resource type="Texture2D" uid="uid://lkuk0loihsln" path="res://assets/sprites/redbird-midflap.png" id="2_1sv3k"]
+[ext_resource type="Texture2D" uid="uid://cgg28h4wo0crd" path="res://assets/sprites/redbird-upflap.png" id="3_m6po5"]
+
+[sub_resource type="SpriteFrames" id="SpriteFrames_7v3t6"]
+animations = [{
+"frames": [{
+"duration": 1.0,
+"texture": ExtResource("1_a6sdw")
+}, {
+"duration": 1.0,
+"texture": ExtResource("2_1sv3k")
+}, {
+"duration": 1.0,
+"texture": ExtResource("3_m6po5")
+}],
+"loop": true,
+"name": &"default",
+"speed": 8.0
+}]
+
+[sub_resource type="CapsuleShape2D" id="CapsuleShape2D_swasf"]
+
+[sub_resource type="Animation" id="Animation_hxbwh"]
+resource_name = "die"
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath(".:rotation")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0.1, 1),
+"transitions": PackedFloat32Array(1, 1),
+"update": 0,
+"values": [-0.261799, 12.5664]
+}
+tracks/1/type = "value"
+tracks/1/imported = false
+tracks/1/enabled = true
+tracks/1/path = NodePath(".:position")
+tracks/1/interp = 1
+tracks/1/loop_wrap = true
+tracks/1/keys = {
+"times": PackedFloat32Array(0.1, 1),
+"transitions": PackedFloat32Array(1, 1),
+"update": 0,
+"values": [Vector2(0, 0), Vector2(0, 1000)]
+}
+
+[sub_resource type="Animation" id="Animation_3dxym"]
+resource_name = "jump"
+length = 0.2
+step = 0.01
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath(".:rotation")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0, 0.1, 0.2),
+"transitions": PackedFloat32Array(1, 1, 1),
+"update": 0,
+"values": [0.0, -0.523599, 0.0]
+}
+
+[sub_resource type="AnimationLibrary" id="AnimationLibrary_usqsi"]
+_data = {
+"die": SubResource("Animation_hxbwh"),
+"jump": SubResource("Animation_3dxym")
+}
+
+[sub_resource type="CapsuleShape2D" id="CapsuleShape2D_jykhk"]
+radius = 11.0
+height = 31.0
+
+[node name="Bird" type="CharacterBody2D" groups=["bird"]]
+rotation = -0.261799
+script = ExtResource("1_7qhk5")
+
+[node name="Sprite" type="AnimatedSprite2D" parent="."]
+sprite_frames = SubResource("SpriteFrames_7v3t6")
+frame = 1
+frame_progress = 0.708331
+
+[node name="Collider" type="CollisionShape2D" parent="."]
+rotation = 1.5708
+shape = SubResource("CapsuleShape2D_swasf")
+
+[node name="Camera" type="Camera2D" parent="."]
+limit_top = 0
+limit_bottom = 512
+
+[node name="Animations" type="AnimationPlayer" parent="."]
+libraries = {
+"": SubResource("AnimationLibrary_usqsi")
+}
+
+[node name="DeathRange" type="Area2D" parent="."]
+
+[node name="Collider" type="CollisionShape2D" parent="DeathRange"]
+rotation = 1.5708
+shape = SubResource("CapsuleShape2D_jykhk")
+
+[connection signal="body_entered" from="DeathRange" to="." method="_on_death_range_body_entered"]

@@ -1,0 +1,22 @@
+[gd_scene load_steps=3 format=3 uid="uid://qmin5vh0k4a8"]
+
+[ext_resource type="Script" path="res://Scripts/Enemy/enemy_spawner.gd" id="1_j2o5p"]
+
+[sub_resource type="CircleShape2D" id="CircleShape2D_ebw16"]
+radius = 400.0
+
+[node name="EnemySpawner" type="Node2D"]
+script = ExtResource("1_j2o5p")
+
+[node name="Timer" type="Timer" parent="."]
+wait_time = 3.0
+autostart = true
+
+[node name="SpawnRange" type="Area2D" parent="."]
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="SpawnRange"]
+shape = SubResource("CircleShape2D_ebw16")
+
+[connection signal="timeout" from="Timer" to="." method="_on_timer_timeout"]
+[connection signal="body_entered" from="SpawnRange" to="." method="_on_spawn_range_body_entered"]
+[connection signal="body_exited" from="SpawnRange" to="." method="_on_spawn_range_body_exited"]

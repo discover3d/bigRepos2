@@ -1,0 +1,38 @@
+[gd_scene load_steps=3 format=3 uid="uid://d3age2fmnjk0n"]
+
+[ext_resource type="Script" path="res://Scripts/Player/Gun/bullet.gd" id="1_7h5r0"]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_8kfm3"]
+size = Vector2(4, 20)
+
+[node name="Bullet" type="CharacterBody2D"]
+collision_layer = 2
+collision_mask = 7
+script = ExtResource("1_7h5r0")
+
+[node name="Shape" type="ColorRect" parent="."]
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -2.0
+offset_top = -10.0
+offset_right = 2.0
+offset_bottom = 10.0
+grow_horizontal = 2
+grow_vertical = 2
+color = Color(1, 1, 0, 1)
+
+[node name="Collider" type="CollisionShape2D" parent="."]
+shape = SubResource("RectangleShape2D_8kfm3")
+
+[node name="Timer" type="Timer" parent="."]
+
+[node name="Ray" type="RayCast2D" parent="."]
+position = Vector2(0, 11)
+scale = Vector2(4, 1)
+target_position = Vector2(0, -27)
+collision_mask = 7
+
+[connection signal="timeout" from="Timer" to="." method="_on_timer_timeout"]

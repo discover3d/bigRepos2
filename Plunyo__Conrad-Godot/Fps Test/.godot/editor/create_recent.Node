@@ -1,0 +1,12 @@
+TextureRect
+CanvasLayer
+Node3D
+AnimationPlayer
+MeshInstance3D
+DirectionalLight3D
+WorldEnvironment
+CollisionShape3D
+Camera3D
+CharacterBody3D
+StaticBody3D
+CSGBox3D

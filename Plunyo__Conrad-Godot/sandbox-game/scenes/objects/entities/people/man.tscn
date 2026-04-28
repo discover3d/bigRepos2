@@ -1,0 +1,141 @@
+[gd_scene load_steps=9 format=3 uid="uid://cpfetsfh7tfv7"]
+
+[ext_resource type="Texture2D" uid="uid://bto38e1xhmvn1" path="res://assets/Characters/Player male/male_arm.png" id="1_vjcyd"]
+[ext_resource type="Texture2D" uid="uid://b7k1aspmbbvv7" path="res://assets/Characters/Player male/male_body.png" id="2_2xjxm"]
+[ext_resource type="Texture2D" uid="uid://r4v4yencoym6" path="res://assets/Characters/Player male/male_head.png" id="3_2khcc"]
+[ext_resource type="Texture2D" uid="uid://b37io5ran0b18" path="res://assets/Characters/Player male/male_leg.png" id="4_gjbqy"]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_scxh4"]
+size = Vector2(66, 28)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_qii43"]
+size = Vector2(20, 56)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_ktrq1"]
+size = Vector2(44, 60)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_cmn2c"]
+size = Vector2(64, 64)
+
+[node name="Man" type="Node2D"]
+
+[node name="Joints" type="Node2D" parent="."]
+
+[node name="Legs" type="Node2D" parent="Joints"]
+
+[node name="Left" type="PinJoint2D" parent="Joints/Legs"]
+position = Vector2(-11, 38)
+scale = Vector2(0.5, 0.5)
+node_a = NodePath("../../../Limbs/Body")
+node_b = NodePath("../../../Limbs/Legs/LeftLeg")
+
+[node name="Right" type="PinJoint2D" parent="Joints/Legs"]
+position = Vector2(11, 38)
+scale = Vector2(0.5, 0.5)
+node_a = NodePath("../../../Limbs/Body")
+node_b = NodePath("../../../Limbs/Legs/RightLeg")
+
+[node name="Arms" type="Node2D" parent="Joints"]
+
+[node name="Left" type="PinJoint2D" parent="Joints/Arms"]
+position = Vector2(-19, 0)
+scale = Vector2(0.5, 0.5)
+node_a = NodePath("../../../Limbs/Body")
+node_b = NodePath("../../../Limbs/Arms/LeftArm")
+
+[node name="Right" type="PinJoint2D" parent="Joints/Arms"]
+position = Vector2(19, 0)
+scale = Vector2(0.5, 0.5)
+node_a = NodePath("../../../Limbs/Body")
+node_b = NodePath("../../../Limbs/Arms/RightArm")
+
+[node name="Head" type="PinJoint2D" parent="Joints"]
+position = Vector2(0, -18)
+scale = Vector2(0.5, 0.5)
+node_a = NodePath("../../Limbs/Body")
+node_b = NodePath("../../Limbs/Head")
+
+[node name="Limbs" type="Node2D" parent="."]
+
+[node name="Arms" type="Node2D" parent="Limbs"]
+
+[node name="RightArm" type="RigidBody2D" parent="Limbs/Arms" groups=["Object"]]
+position = Vector2(40, 0)
+collision_layer = 16
+collision_mask = 3
+angular_damp = 10.0
+
+[node name="Collider" type="CollisionShape2D" parent="Limbs/Arms/RightArm"]
+shape = SubResource("RectangleShape2D_scxh4")
+
+[node name="MaleRightArm" type="Sprite2D" parent="Limbs/Arms/RightArm"]
+rotation = -1.5708
+texture = ExtResource("1_vjcyd")
+
+[node name="LeftArm" type="RigidBody2D" parent="Limbs/Arms" groups=["Object"]]
+position = Vector2(-40, 0)
+collision_layer = 16
+collision_mask = 3
+angular_damp = 10.0
+
+[node name="Collider" type="CollisionShape2D" parent="Limbs/Arms/LeftArm"]
+shape = SubResource("RectangleShape2D_scxh4")
+
+[node name="MaleLeftArm" type="Sprite2D" parent="Limbs/Arms/LeftArm"]
+rotation = 1.5708
+texture = ExtResource("1_vjcyd")
+
+[node name="Legs" type="Node2D" parent="Limbs"]
+
+[node name="LeftLeg" type="RigidBody2D" parent="Limbs/Legs" groups=["Object"]]
+position = Vector2(-11, 64)
+collision_layer = 16
+collision_mask = 15
+angular_damp = 10.0
+
+[node name="Collider" type="CollisionShape2D" parent="Limbs/Legs/LeftLeg"]
+shape = SubResource("RectangleShape2D_qii43")
+
+[node name="MaleLeftLeg" type="Sprite2D" parent="Limbs/Legs/LeftLeg"]
+rotation = 3.14159
+scale = Vector2(0.7, 1)
+texture = ExtResource("4_gjbqy")
+
+[node name="RightLeg" type="RigidBody2D" parent="Limbs/Legs" groups=["Object"]]
+position = Vector2(11, 64)
+collision_layer = 16
+collision_mask = 15
+angular_damp = 10.0
+
+[node name="Collider" type="CollisionShape2D" parent="Limbs/Legs/RightLeg"]
+shape = SubResource("RectangleShape2D_qii43")
+
+[node name="MaleRightLeg" type="Sprite2D" parent="Limbs/Legs/RightLeg"]
+rotation = 3.14159
+scale = Vector2(0.7, 1)
+texture = ExtResource("4_gjbqy")
+
+[node name="Body" type="RigidBody2D" parent="Limbs" groups=["Object"]]
+position = Vector2(0, 11)
+collision_layer = 8
+collision_mask = 15
+collision_priority = 2.0
+angular_damp = 40.0
+
+[node name="Collider" type="CollisionShape2D" parent="Limbs/Body"]
+shape = SubResource("RectangleShape2D_ktrq1")
+
+[node name="MaleBody" type="Sprite2D" parent="Limbs/Body"]
+texture = ExtResource("2_2xjxm")
+
+[node name="Head" type="RigidBody2D" parent="Limbs" groups=["Object"]]
+position = Vector2(0, -50)
+collision_layer = 4
+collision_mask = 15
+angular_damp = 40.0
+
+[node name="Collider" type="CollisionShape2D" parent="Limbs/Head"]
+shape = SubResource("RectangleShape2D_cmn2c")
+
+[node name="MaleHead" type="Sprite2D" parent="Limbs/Head"]
+texture = ExtResource("3_2khcc")

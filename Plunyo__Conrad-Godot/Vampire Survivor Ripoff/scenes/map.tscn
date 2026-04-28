@@ -1,0 +1,672 @@
+[gd_scene load_steps=6 format=3 uid="uid://eg627rrqbneb"]
+
+[ext_resource type="Script" path="res://scripts/map.gd" id="1_1o63r"]
+[ext_resource type="PackedScene" uid="uid://b5txx87gdgxfd" path="res://scenes/entities/player.tscn" id="2_lg6hl"]
+[ext_resource type="PackedScene" uid="uid://cgsmnhk06i8nk" path="res://scenes/entities/spawner.tscn" id="4_mguy7"]
+[ext_resource type="Texture2D" uid="uid://b74p2ffvkllu1" path="res://assets/images/grass.jpg" id="6_dfbc6"]
+
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_h1feg"]
+
+[node name="Map" type="Node2D"]
+script = ExtResource("1_1o63r")
+
+[node name="Grass" type="TextureRect" parent="."]
+modulate = Color(0.517184, 0.517184, 0.517184, 1)
+material = SubResource("ShaderMaterial_h1feg")
+offset_left = -7088.0
+offset_top = -5362.0
+offset_right = 7912.0
+offset_bottom = 5638.0
+texture = ExtResource("6_dfbc6")
+stretch_mode = 1
+
+[node name="Spawners" type="Node2D" parent="."]
+
+[node name="ZombSpawner" parent="Spawners" instance=ExtResource("4_mguy7")]
+
+[node name="ZombSpawner2" parent="Spawners" instance=ExtResource("4_mguy7")]
+position = Vector2(237, -156)
+
+[node name="ZombSpawner3" parent="Spawners" instance=ExtResource("4_mguy7")]
+position = Vector2(-648, -135)
+
+[node name="ZombSpawner4" parent="Spawners" instance=ExtResource("4_mguy7")]
+position = Vector2(-510, 343)
+
+[node name="ZombSpawner5" parent="Spawners" instance=ExtResource("4_mguy7")]
+position = Vector2(862, 443)
+
+[node name="ZombSpawner6" parent="Spawners" instance=ExtResource("4_mguy7")]
+position = Vector2(108, -564)
+
+[node name="ZombSpawner7" parent="Spawners" instance=ExtResource("4_mguy7")]
+position = Vector2(1451, -514)
+
+[node name="ZombSpawner8" parent="Spawners" instance=ExtResource("4_mguy7")]
+position = Vector2(1688, -670)
+
+[node name="ZombSpawner9" parent="Spawners" instance=ExtResource("4_mguy7")]
+position = Vector2(803, -649)
+
+[node name="ZombSpawner10" parent="Spawners" instance=ExtResource("4_mguy7")]
+position = Vector2(941, -171)
+
+[node name="ZombSpawner11" parent="Spawners" instance=ExtResource("4_mguy7")]
+position = Vector2(2313, -71)
+
+[node name="ZombSpawner12" parent="Spawners" instance=ExtResource("4_mguy7")]
+position = Vector2(1559, -1078)
+
+[node name="ZombSpawner13" parent="Spawners" instance=ExtResource("4_mguy7")]
+position = Vector2(-545, -1431)
+
+[node name="ZombSpawner14" parent="Spawners" instance=ExtResource("4_mguy7")]
+position = Vector2(-308, -1587)
+
+[node name="ZombSpawner15" parent="Spawners" instance=ExtResource("4_mguy7")]
+position = Vector2(-1193, -1566)
+
+[node name="ZombSpawner16" parent="Spawners" instance=ExtResource("4_mguy7")]
+position = Vector2(-1055, -1088)
+
+[node name="ZombSpawner17" parent="Spawners" instance=ExtResource("4_mguy7")]
+position = Vector2(317, -988)
+
+[node name="ZombSpawner18" parent="Spawners" instance=ExtResource("4_mguy7")]
+position = Vector2(-437, -1995)
+
+[node name="ZombSpawner19" parent="Spawners" instance=ExtResource("4_mguy7")]
+position = Vector2(-1986, -60)
+
+[node name="ZombSpawner20" parent="Spawners" instance=ExtResource("4_mguy7")]
+position = Vector2(-1749, -216)
+
+[node name="ZombSpawner21" parent="Spawners" instance=ExtResource("4_mguy7")]
+position = Vector2(-2634, -195)
+
+[node name="ZombSpawner22" parent="Spawners" instance=ExtResource("4_mguy7")]
+position = Vector2(-2496, 283)
+
+[node name="ZombSpawner23" parent="Spawners" instance=ExtResource("4_mguy7")]
+position = Vector2(-1124, 383)
+
+[node name="ZombSpawner24" parent="Spawners" instance=ExtResource("4_mguy7")]
+position = Vector2(-1878, -624)
+
+[node name="ZombSpawner25" parent="Spawners" instance=ExtResource("4_mguy7")]
+position = Vector2(-736, 1301)
+
+[node name="ZombSpawner26" parent="Spawners" instance=ExtResource("4_mguy7")]
+position = Vector2(-499, 1145)
+
+[node name="ZombSpawner27" parent="Spawners" instance=ExtResource("4_mguy7")]
+position = Vector2(-1384, 1166)
+
+[node name="ZombSpawner28" parent="Spawners" instance=ExtResource("4_mguy7")]
+position = Vector2(-1246, 1644)
+
+[node name="ZombSpawner29" parent="Spawners" instance=ExtResource("4_mguy7")]
+position = Vector2(126, 1744)
+
+[node name="ZombSpawner30" parent="Spawners" instance=ExtResource("4_mguy7")]
+position = Vector2(-628, 737)
+
+[node name="ZombSpawner31" parent="Spawners" instance=ExtResource("4_mguy7")]
+position = Vector2(-2198, 1019)
+
+[node name="ZombSpawner32" parent="Spawners" instance=ExtResource("4_mguy7")]
+position = Vector2(-1961, 863)
+
+[node name="ZombSpawner33" parent="Spawners" instance=ExtResource("4_mguy7")]
+position = Vector2(-2846, 884)
+
+[node name="ZombSpawner34" parent="Spawners" instance=ExtResource("4_mguy7")]
+position = Vector2(-2708, 1362)
+
+[node name="ZombSpawner35" parent="Spawners" instance=ExtResource("4_mguy7")]
+position = Vector2(-1336, 1462)
+
+[node name="ZombSpawner36" parent="Spawners" instance=ExtResource("4_mguy7")]
+position = Vector2(-2090, 455)
+
+[node name="ZombSpawner37" parent="Spawners" instance=ExtResource("4_mguy7")]
+position = Vector2(1179, 999)
+
+[node name="ZombSpawner38" parent="Spawners" instance=ExtResource("4_mguy7")]
+position = Vector2(1416, 843)
+
+[node name="ZombSpawner39" parent="Spawners" instance=ExtResource("4_mguy7")]
+position = Vector2(531, 864)
+
+[node name="ZombSpawner40" parent="Spawners" instance=ExtResource("4_mguy7")]
+position = Vector2(669, 1342)
+
+[node name="ZombSpawner41" parent="Spawners" instance=ExtResource("4_mguy7")]
+position = Vector2(2041, 1442)
+
+[node name="ZombSpawner42" parent="Spawners" instance=ExtResource("4_mguy7")]
+position = Vector2(1287, 435)
+
+[node name="ZombSpawner43" parent="Spawners" instance=ExtResource("4_mguy7")]
+position = Vector2(2704, 514)
+
+[node name="ZombSpawner44" parent="Spawners" instance=ExtResource("4_mguy7")]
+position = Vector2(2941, 358)
+
+[node name="ZombSpawner45" parent="Spawners" instance=ExtResource("4_mguy7")]
+position = Vector2(2056, 379)
+
+[node name="ZombSpawner46" parent="Spawners" instance=ExtResource("4_mguy7")]
+position = Vector2(2194, 857)
+
+[node name="ZombSpawner47" parent="Spawners" instance=ExtResource("4_mguy7")]
+position = Vector2(3566, 957)
+
+[node name="ZombSpawner48" parent="Spawners" instance=ExtResource("4_mguy7")]
+position = Vector2(2812, -50)
+
+[node name="ZombSpawner49" parent="Spawners" instance=ExtResource("4_mguy7")]
+position = Vector2(2818, -926)
+
+[node name="ZombSpawner50" parent="Spawners" instance=ExtResource("4_mguy7")]
+position = Vector2(3055, -1082)
+
+[node name="ZombSpawner51" parent="Spawners" instance=ExtResource("4_mguy7")]
+position = Vector2(2170, -1061)
+
+[node name="ZombSpawner52" parent="Spawners" instance=ExtResource("4_mguy7")]
+position = Vector2(2308, -583)
+
+[node name="ZombSpawner53" parent="Spawners" instance=ExtResource("4_mguy7")]
+position = Vector2(3680, -483)
+
+[node name="ZombSpawner54" parent="Spawners" instance=ExtResource("4_mguy7")]
+position = Vector2(2926, -1490)
+
+[node name="ZombSpawner55" parent="Spawners" instance=ExtResource("4_mguy7")]
+position = Vector2(1164, -1910)
+
+[node name="ZombSpawner56" parent="Spawners" instance=ExtResource("4_mguy7")]
+position = Vector2(1401, -2066)
+
+[node name="ZombSpawner57" parent="Spawners" instance=ExtResource("4_mguy7")]
+position = Vector2(516, -2045)
+
+[node name="ZombSpawner58" parent="Spawners" instance=ExtResource("4_mguy7")]
+position = Vector2(654, -1567)
+
+[node name="ZombSpawner59" parent="Spawners" instance=ExtResource("4_mguy7")]
+position = Vector2(2026, -1467)
+
+[node name="ZombSpawner60" parent="Spawners" instance=ExtResource("4_mguy7")]
+position = Vector2(1272, -2474)
+
+[node name="ZombSpawner61" parent="Spawners" instance=ExtResource("4_mguy7")]
+position = Vector2(-2585, -1596)
+
+[node name="ZombSpawner62" parent="Spawners" instance=ExtResource("4_mguy7")]
+position = Vector2(-2348, -1752)
+
+[node name="ZombSpawner63" parent="Spawners" instance=ExtResource("4_mguy7")]
+position = Vector2(-3233, -1731)
+
+[node name="ZombSpawner64" parent="Spawners" instance=ExtResource("4_mguy7")]
+position = Vector2(-3095, -1253)
+
+[node name="ZombSpawner65" parent="Spawners" instance=ExtResource("4_mguy7")]
+position = Vector2(-1723, -1153)
+
+[node name="ZombSpawner66" parent="Spawners" instance=ExtResource("4_mguy7")]
+position = Vector2(-2477, -2160)
+
+[node name="ZombSpawner67" parent="Spawners" instance=ExtResource("4_mguy7")]
+position = Vector2(-3896, -171)
+
+[node name="ZombSpawner68" parent="Spawners" instance=ExtResource("4_mguy7")]
+position = Vector2(-3659, -327)
+
+[node name="ZombSpawner69" parent="Spawners" instance=ExtResource("4_mguy7")]
+position = Vector2(-4544, -306)
+
+[node name="ZombSpawner70" parent="Spawners" instance=ExtResource("4_mguy7")]
+position = Vector2(-4406, 172)
+
+[node name="ZombSpawner71" parent="Spawners" instance=ExtResource("4_mguy7")]
+position = Vector2(-3034, 272)
+
+[node name="ZombSpawner72" parent="Spawners" instance=ExtResource("4_mguy7")]
+position = Vector2(-3788, -735)
+
+[node name="ZombSpawner73" parent="Spawners" instance=ExtResource("4_mguy7")]
+position = Vector2(-4010, 1069)
+
+[node name="ZombSpawner74" parent="Spawners" instance=ExtResource("4_mguy7")]
+position = Vector2(-3773, 913)
+
+[node name="ZombSpawner75" parent="Spawners" instance=ExtResource("4_mguy7")]
+position = Vector2(-4658, 934)
+
+[node name="ZombSpawner76" parent="Spawners" instance=ExtResource("4_mguy7")]
+position = Vector2(-4520, 1412)
+
+[node name="ZombSpawner77" parent="Spawners" instance=ExtResource("4_mguy7")]
+position = Vector2(-3148, 1512)
+
+[node name="ZombSpawner78" parent="Spawners" instance=ExtResource("4_mguy7")]
+position = Vector2(-3902, 505)
+
+[node name="ZombSpawner79" parent="Spawners" instance=ExtResource("4_mguy7")]
+position = Vector2(-2100, 2053)
+
+[node name="ZombSpawner80" parent="Spawners" instance=ExtResource("4_mguy7")]
+position = Vector2(-1863, 1897)
+
+[node name="ZombSpawner81" parent="Spawners" instance=ExtResource("4_mguy7")]
+position = Vector2(-2748, 1918)
+
+[node name="ZombSpawner82" parent="Spawners" instance=ExtResource("4_mguy7")]
+position = Vector2(-2610, 2396)
+
+[node name="ZombSpawner83" parent="Spawners" instance=ExtResource("4_mguy7")]
+position = Vector2(-1238, 2496)
+
+[node name="ZombSpawner84" parent="Spawners" instance=ExtResource("4_mguy7")]
+position = Vector2(-1992, 1489)
+
+[node name="ZombSpawner85" parent="Spawners" instance=ExtResource("4_mguy7")]
+position = Vector2(1350, 2281)
+
+[node name="ZombSpawner86" parent="Spawners" instance=ExtResource("4_mguy7")]
+position = Vector2(1587, 2125)
+
+[node name="ZombSpawner87" parent="Spawners" instance=ExtResource("4_mguy7")]
+position = Vector2(702, 2146)
+
+[node name="ZombSpawner88" parent="Spawners" instance=ExtResource("4_mguy7")]
+position = Vector2(840, 2624)
+
+[node name="ZombSpawner89" parent="Spawners" instance=ExtResource("4_mguy7")]
+position = Vector2(2212, 2724)
+
+[node name="ZombSpawner90" parent="Spawners" instance=ExtResource("4_mguy7")]
+position = Vector2(1458, 1717)
+
+[node name="ZombSpawner91" parent="Spawners" instance=ExtResource("4_mguy7")]
+position = Vector2(4272, 2181)
+
+[node name="ZombSpawner92" parent="Spawners" instance=ExtResource("4_mguy7")]
+position = Vector2(4509, 2025)
+
+[node name="ZombSpawner93" parent="Spawners" instance=ExtResource("4_mguy7")]
+position = Vector2(3624, 2046)
+
+[node name="ZombSpawner94" parent="Spawners" instance=ExtResource("4_mguy7")]
+position = Vector2(3762, 2524)
+
+[node name="ZombSpawner95" parent="Spawners" instance=ExtResource("4_mguy7")]
+position = Vector2(5134, 2624)
+
+[node name="ZombSpawner96" parent="Spawners" instance=ExtResource("4_mguy7")]
+position = Vector2(4380, 1617)
+
+[node name="ZombSpawner97" parent="Spawners" instance=ExtResource("4_mguy7")]
+position = Vector2(3046, 1796)
+
+[node name="ZombSpawner98" parent="Spawners" instance=ExtResource("4_mguy7")]
+position = Vector2(3283, 1640)
+
+[node name="ZombSpawner99" parent="Spawners" instance=ExtResource("4_mguy7")]
+position = Vector2(2398, 1661)
+
+[node name="ZombSpawner100" parent="Spawners" instance=ExtResource("4_mguy7")]
+position = Vector2(2536, 2139)
+
+[node name="ZombSpawner101" parent="Spawners" instance=ExtResource("4_mguy7")]
+position = Vector2(3908, 2239)
+
+[node name="ZombSpawner102" parent="Spawners" instance=ExtResource("4_mguy7")]
+position = Vector2(3154, 1232)
+
+[node name="ZombSpawner103" parent="Spawners" instance=ExtResource("4_mguy7")]
+position = Vector2(4386, 356)
+
+[node name="ZombSpawner104" parent="Spawners" instance=ExtResource("4_mguy7")]
+position = Vector2(4623, 200)
+
+[node name="ZombSpawner105" parent="Spawners" instance=ExtResource("4_mguy7")]
+position = Vector2(3738, 221)
+
+[node name="ZombSpawner106" parent="Spawners" instance=ExtResource("4_mguy7")]
+position = Vector2(3876, 699)
+
+[node name="ZombSpawner107" parent="Spawners" instance=ExtResource("4_mguy7")]
+position = Vector2(5248, 799)
+
+[node name="ZombSpawner108" parent="Spawners" instance=ExtResource("4_mguy7")]
+position = Vector2(4494, -208)
+
+[node name="ZombSpawner109" parent="Spawners" instance=ExtResource("4_mguy7")]
+position = Vector2(4472, -1212)
+
+[node name="ZombSpawner110" parent="Spawners" instance=ExtResource("4_mguy7")]
+position = Vector2(4709, -1368)
+
+[node name="ZombSpawner111" parent="Spawners" instance=ExtResource("4_mguy7")]
+position = Vector2(3824, -1347)
+
+[node name="ZombSpawner112" parent="Spawners" instance=ExtResource("4_mguy7")]
+position = Vector2(3962, -869)
+
+[node name="ZombSpawner113" parent="Spawners" instance=ExtResource("4_mguy7")]
+position = Vector2(5334, -769)
+
+[node name="ZombSpawner114" parent="Spawners" instance=ExtResource("4_mguy7")]
+position = Vector2(4580, -1776)
+
+[node name="ZombSpawner115" parent="Spawners" instance=ExtResource("4_mguy7")]
+position = Vector2(3246, -2096)
+
+[node name="ZombSpawner116" parent="Spawners" instance=ExtResource("4_mguy7")]
+position = Vector2(3483, -2252)
+
+[node name="ZombSpawner117" parent="Spawners" instance=ExtResource("4_mguy7")]
+position = Vector2(2598, -2231)
+
+[node name="ZombSpawner118" parent="Spawners" instance=ExtResource("4_mguy7")]
+position = Vector2(2736, -1753)
+
+[node name="ZombSpawner119" parent="Spawners" instance=ExtResource("4_mguy7")]
+position = Vector2(4108, -1653)
+
+[node name="ZombSpawner120" parent="Spawners" instance=ExtResource("4_mguy7")]
+position = Vector2(3354, -2660)
+
+[node name="ZombSpawner121" parent="Spawners" instance=ExtResource("4_mguy7")]
+position = Vector2(4543, -2638)
+
+[node name="ZombSpawner122" parent="Spawners" instance=ExtResource("4_mguy7")]
+position = Vector2(4780, -2794)
+
+[node name="ZombSpawner123" parent="Spawners" instance=ExtResource("4_mguy7")]
+position = Vector2(3895, -2773)
+
+[node name="ZombSpawner124" parent="Spawners" instance=ExtResource("4_mguy7")]
+position = Vector2(4033, -2295)
+
+[node name="ZombSpawner125" parent="Spawners" instance=ExtResource("4_mguy7")]
+position = Vector2(5405, -2195)
+
+[node name="ZombSpawner126" parent="Spawners" instance=ExtResource("4_mguy7")]
+position = Vector2(4651, -3202)
+
+[node name="ZombSpawner127" parent="Spawners" instance=ExtResource("4_mguy7")]
+position = Vector2(2148, -2724)
+
+[node name="ZombSpawner128" parent="Spawners" instance=ExtResource("4_mguy7")]
+position = Vector2(2385, -2880)
+
+[node name="ZombSpawner129" parent="Spawners" instance=ExtResource("4_mguy7")]
+position = Vector2(1500, -2859)
+
+[node name="ZombSpawner130" parent="Spawners" instance=ExtResource("4_mguy7")]
+position = Vector2(1638, -2381)
+
+[node name="ZombSpawner131" parent="Spawners" instance=ExtResource("4_mguy7")]
+position = Vector2(3010, -2281)
+
+[node name="ZombSpawner132" parent="Spawners" instance=ExtResource("4_mguy7")]
+position = Vector2(2256, -3288)
+
+[node name="ZombSpawner133" parent="Spawners" instance=ExtResource("4_mguy7")]
+position = Vector2(10, -2681)
+
+[node name="ZombSpawner134" parent="Spawners" instance=ExtResource("4_mguy7")]
+position = Vector2(247, -2837)
+
+[node name="ZombSpawner135" parent="Spawners" instance=ExtResource("4_mguy7")]
+position = Vector2(-638, -2816)
+
+[node name="ZombSpawner136" parent="Spawners" instance=ExtResource("4_mguy7")]
+position = Vector2(-500, -2338)
+
+[node name="ZombSpawner137" parent="Spawners" instance=ExtResource("4_mguy7")]
+position = Vector2(872, -2238)
+
+[node name="ZombSpawner138" parent="Spawners" instance=ExtResource("4_mguy7")]
+position = Vector2(118, -3245)
+
+[node name="ZombSpawner139" parent="Spawners" instance=ExtResource("4_mguy7")]
+position = Vector2(-4238, -1270)
+
+[node name="ZombSpawner140" parent="Spawners" instance=ExtResource("4_mguy7")]
+position = Vector2(-4001, -1426)
+
+[node name="ZombSpawner141" parent="Spawners" instance=ExtResource("4_mguy7")]
+position = Vector2(-4886, -1405)
+
+[node name="ZombSpawner142" parent="Spawners" instance=ExtResource("4_mguy7")]
+position = Vector2(-4748, -927)
+
+[node name="ZombSpawner143" parent="Spawners" instance=ExtResource("4_mguy7")]
+position = Vector2(-3376, -827)
+
+[node name="ZombSpawner144" parent="Spawners" instance=ExtResource("4_mguy7")]
+position = Vector2(-4130, -1834)
+
+[node name="ZombSpawner145" parent="Spawners" instance=ExtResource("4_mguy7")]
+position = Vector2(-2984, -2638)
+
+[node name="ZombSpawner146" parent="Spawners" instance=ExtResource("4_mguy7")]
+position = Vector2(-2747, -2794)
+
+[node name="ZombSpawner147" parent="Spawners" instance=ExtResource("4_mguy7")]
+position = Vector2(-3632, -2773)
+
+[node name="ZombSpawner148" parent="Spawners" instance=ExtResource("4_mguy7")]
+position = Vector2(-3494, -2295)
+
+[node name="ZombSpawner149" parent="Spawners" instance=ExtResource("4_mguy7")]
+position = Vector2(-2122, -2195)
+
+[node name="ZombSpawner150" parent="Spawners" instance=ExtResource("4_mguy7")]
+position = Vector2(-2876, -3202)
+
+[node name="ZombSpawner151" parent="Spawners" instance=ExtResource("4_mguy7")]
+position = Vector2(-4139, -2567)
+
+[node name="ZombSpawner152" parent="Spawners" instance=ExtResource("4_mguy7")]
+position = Vector2(-3902, -2723)
+
+[node name="ZombSpawner153" parent="Spawners" instance=ExtResource("4_mguy7")]
+position = Vector2(-4787, -2702)
+
+[node name="ZombSpawner154" parent="Spawners" instance=ExtResource("4_mguy7")]
+position = Vector2(-4649, -2224)
+
+[node name="ZombSpawner155" parent="Spawners" instance=ExtResource("4_mguy7")]
+position = Vector2(-3277, -2124)
+
+[node name="ZombSpawner156" parent="Spawners" instance=ExtResource("4_mguy7")]
+position = Vector2(-4031, -3131)
+
+[node name="ZombSpawner157" parent="Spawners" instance=ExtResource("4_mguy7")]
+position = Vector2(-1488, -2567)
+
+[node name="ZombSpawner158" parent="Spawners" instance=ExtResource("4_mguy7")]
+position = Vector2(-1251, -2723)
+
+[node name="ZombSpawner159" parent="Spawners" instance=ExtResource("4_mguy7")]
+position = Vector2(-2136, -2702)
+
+[node name="ZombSpawner160" parent="Spawners" instance=ExtResource("4_mguy7")]
+position = Vector2(-1998, -2224)
+
+[node name="ZombSpawner161" parent="Spawners" instance=ExtResource("4_mguy7")]
+position = Vector2(-626, -2124)
+
+[node name="ZombSpawner162" parent="Spawners" instance=ExtResource("4_mguy7")]
+position = Vector2(-1380, -3131)
+
+[node name="ZombSpawner163" parent="Spawners" instance=ExtResource("4_mguy7")]
+position = Vector2(-3854, 1880)
+
+[node name="ZombSpawner164" parent="Spawners" instance=ExtResource("4_mguy7")]
+position = Vector2(-3617, 1724)
+
+[node name="ZombSpawner165" parent="Spawners" instance=ExtResource("4_mguy7")]
+position = Vector2(-4502, 1745)
+
+[node name="ZombSpawner166" parent="Spawners" instance=ExtResource("4_mguy7")]
+position = Vector2(-4364, 2223)
+
+[node name="ZombSpawner167" parent="Spawners" instance=ExtResource("4_mguy7")]
+position = Vector2(-2992, 2323)
+
+[node name="ZombSpawner168" parent="Spawners" instance=ExtResource("4_mguy7")]
+position = Vector2(-3746, 1316)
+
+[node name="ZombSpawner169" parent="Spawners" instance=ExtResource("4_mguy7")]
+position = Vector2(6239, -2831)
+
+[node name="ZombSpawner170" parent="Spawners" instance=ExtResource("4_mguy7")]
+position = Vector2(6476, -2987)
+
+[node name="ZombSpawner171" parent="Spawners" instance=ExtResource("4_mguy7")]
+position = Vector2(5591, -2966)
+
+[node name="ZombSpawner172" parent="Spawners" instance=ExtResource("4_mguy7")]
+position = Vector2(5729, -2488)
+
+[node name="ZombSpawner173" parent="Spawners" instance=ExtResource("4_mguy7")]
+position = Vector2(7101, -2388)
+
+[node name="ZombSpawner174" parent="Spawners" instance=ExtResource("4_mguy7")]
+position = Vector2(6347, -3395)
+
+[node name="ZombSpawner175" parent="Spawners" instance=ExtResource("4_mguy7")]
+position = Vector2(6419, -985)
+
+[node name="ZombSpawner176" parent="Spawners" instance=ExtResource("4_mguy7")]
+position = Vector2(6656, -1141)
+
+[node name="ZombSpawner177" parent="Spawners" instance=ExtResource("4_mguy7")]
+position = Vector2(5771, -1120)
+
+[node name="ZombSpawner178" parent="Spawners" instance=ExtResource("4_mguy7")]
+position = Vector2(5909, -642)
+
+[node name="ZombSpawner179" parent="Spawners" instance=ExtResource("4_mguy7")]
+position = Vector2(7281, -542)
+
+[node name="ZombSpawner180" parent="Spawners" instance=ExtResource("4_mguy7")]
+position = Vector2(6527, -1549)
+
+[node name="ZombSpawner181" parent="Spawners" instance=ExtResource("4_mguy7")]
+position = Vector2(6407, 693)
+
+[node name="ZombSpawner182" parent="Spawners" instance=ExtResource("4_mguy7")]
+position = Vector2(6644, 537)
+
+[node name="ZombSpawner183" parent="Spawners" instance=ExtResource("4_mguy7")]
+position = Vector2(5759, 558)
+
+[node name="ZombSpawner184" parent="Spawners" instance=ExtResource("4_mguy7")]
+position = Vector2(5897, 1036)
+
+[node name="ZombSpawner185" parent="Spawners" instance=ExtResource("4_mguy7")]
+position = Vector2(7269, 1136)
+
+[node name="ZombSpawner186" parent="Spawners" instance=ExtResource("4_mguy7")]
+position = Vector2(6515, 129)
+
+[node name="ZombSpawner187" parent="Spawners" instance=ExtResource("4_mguy7")]
+position = Vector2(6587, 2563)
+
+[node name="ZombSpawner188" parent="Spawners" instance=ExtResource("4_mguy7")]
+position = Vector2(6824, 2407)
+
+[node name="ZombSpawner189" parent="Spawners" instance=ExtResource("4_mguy7")]
+position = Vector2(5939, 2428)
+
+[node name="ZombSpawner190" parent="Spawners" instance=ExtResource("4_mguy7")]
+position = Vector2(6077, 2906)
+
+[node name="ZombSpawner191" parent="Spawners" instance=ExtResource("4_mguy7")]
+position = Vector2(7449, 3006)
+
+[node name="ZombSpawner192" parent="Spawners" instance=ExtResource("4_mguy7")]
+position = Vector2(6695, 1999)
+
+[node name="ZombSpawner193" parent="Spawners" instance=ExtResource("4_mguy7")]
+position = Vector2(-5375, 2827)
+
+[node name="ZombSpawner194" parent="Spawners" instance=ExtResource("4_mguy7")]
+position = Vector2(-5138, 2671)
+
+[node name="ZombSpawner195" parent="Spawners" instance=ExtResource("4_mguy7")]
+position = Vector2(-6023, 2692)
+
+[node name="ZombSpawner196" parent="Spawners" instance=ExtResource("4_mguy7")]
+position = Vector2(-5885, 3170)
+
+[node name="ZombSpawner197" parent="Spawners" instance=ExtResource("4_mguy7")]
+position = Vector2(-4513, 3270)
+
+[node name="ZombSpawner198" parent="Spawners" instance=ExtResource("4_mguy7")]
+position = Vector2(-5267, 2263)
+
+[node name="ZombSpawner199" parent="Spawners" instance=ExtResource("4_mguy7")]
+position = Vector2(-5543, 1113)
+
+[node name="ZombSpawner200" parent="Spawners" instance=ExtResource("4_mguy7")]
+position = Vector2(-5306, 957)
+
+[node name="ZombSpawner201" parent="Spawners" instance=ExtResource("4_mguy7")]
+position = Vector2(-6191, 978)
+
+[node name="ZombSpawner202" parent="Spawners" instance=ExtResource("4_mguy7")]
+position = Vector2(-6053, 1456)
+
+[node name="ZombSpawner203" parent="Spawners" instance=ExtResource("4_mguy7")]
+position = Vector2(-4681, 1556)
+
+[node name="ZombSpawner204" parent="Spawners" instance=ExtResource("4_mguy7")]
+position = Vector2(-5435, 549)
+
+[node name="ZombSpawner205" parent="Spawners" instance=ExtResource("4_mguy7")]
+position = Vector2(-5735, -3070)
+
+[node name="ZombSpawner206" parent="Spawners" instance=ExtResource("4_mguy7")]
+position = Vector2(-5498, -3226)
+
+[node name="ZombSpawner207" parent="Spawners" instance=ExtResource("4_mguy7")]
+position = Vector2(-6383, -3205)
+
+[node name="ZombSpawner208" parent="Spawners" instance=ExtResource("4_mguy7")]
+position = Vector2(-6245, -2727)
+
+[node name="ZombSpawner209" parent="Spawners" instance=ExtResource("4_mguy7")]
+position = Vector2(-4873, -2627)
+
+[node name="ZombSpawner210" parent="Spawners" instance=ExtResource("4_mguy7")]
+position = Vector2(-5627, -3634)
+
+[node name="ZombSpawner211" parent="Spawners" instance=ExtResource("4_mguy7")]
+position = Vector2(-6079, -788)
+
+[node name="ZombSpawner212" parent="Spawners" instance=ExtResource("4_mguy7")]
+position = Vector2(-5842, -944)
+
+[node name="ZombSpawner213" parent="Spawners" instance=ExtResource("4_mguy7")]
+position = Vector2(-6727, -923)
+
+[node name="ZombSpawner214" parent="Spawners" instance=ExtResource("4_mguy7")]
+position = Vector2(-6589, -445)
+
+[node name="ZombSpawner215" parent="Spawners" instance=ExtResource("4_mguy7")]
+position = Vector2(-5217, -345)
+
+[node name="ZombSpawner216" parent="Spawners" instance=ExtResource("4_mguy7")]
+position = Vector2(-5971, -1352)
+
+[node name="Player" parent="." instance=ExtResource("2_lg6hl")]

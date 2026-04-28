@@ -1,0 +1,29 @@
+[gd_scene load_steps=5 format=3 uid="uid://bsh3ryk0ghy24"]
+
+[ext_resource type="Texture2D" uid="uid://drlknsrbptq44" path="res://assets/sprites/background-night.png" id="1_evekg"]
+[ext_resource type="PackedScene" uid="uid://cujl6frmhafls" path="res://scenes/Bird.tscn" id="2_n6ke8"]
+[ext_resource type="Texture2D" uid="uid://7ow1y65t4mhc" path="res://assets/sprites/message.png" id="4_1q7hj"]
+[ext_resource type="Script" path="res://Scripts/pipes.gd" id="4_vy2bl"]
+
+[node name="Flappy Bird" type="Node2D"]
+
+[node name="ParallaxBackground" type="ParallaxBackground" parent="."]
+
+[node name="ParallaxLayer" type="ParallaxLayer" parent="ParallaxBackground"]
+motion_mirroring = Vector2(432, 0)
+
+[node name="Sprite2D" type="Sprite2D" parent="ParallaxBackground/ParallaxLayer"]
+scale = Vector2(1.5, 1)
+texture = ExtResource("1_evekg")
+centered = false
+
+[node name="Message" type="Sprite2D" parent="."]
+position = Vector2(144, 170)
+texture = ExtResource("4_1q7hj")
+
+[node name="Bird" parent="." instance=ExtResource("2_n6ke8")]
+position = Vector2(144, 218)
+
+[node name="Pipes" type="Node2D" parent="."]
+position = Vector2(432, 0)
+script = ExtResource("4_vy2bl")

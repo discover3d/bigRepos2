@@ -1,0 +1,37 @@
+[gd_scene load_steps=5 format=3 uid="uid://clbw26xos77of"]
+
+[ext_resource type="Script" path="res://scripts/Map/Portal.gd" id="1_oh2sp"]
+
+[sub_resource type="SpriteFrames" id="SpriteFrames_1ykpt"]
+animations = [{
+"frames": [],
+"loop": true,
+"name": &"default",
+"speed": 10.0
+}]
+
+[sub_resource type="CapsuleMesh" id="CapsuleMesh_mbyr4"]
+radius = 50.0
+height = 150.0
+
+[sub_resource type="CapsuleShape2D" id="CapsuleShape2D_ggrwi"]
+radius = 50.0
+height = 150.0
+
+[node name="Portal" type="Node2D"]
+modulate = Color(0, 0, 0, 0.627451)
+script = ExtResource("1_oh2sp")
+
+[node name="Sprite" type="AnimatedSprite2D" parent="."]
+sprite_frames = SubResource("SpriteFrames_1ykpt")
+frame_progress = 0.956842
+
+[node name="MeshInstance2D" type="MeshInstance2D" parent="."]
+mesh = SubResource("CapsuleMesh_mbyr4")
+
+[node name="EnterArea" type="Area2D" parent="."]
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="EnterArea"]
+shape = SubResource("CapsuleShape2D_ggrwi")
+
+[connection signal="body_entered" from="EnterArea" to="." method="_on_enter_area_body_entered"]

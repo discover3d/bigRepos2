@@ -1,0 +1,26 @@
+[gd_scene load_steps=4 format=3 uid="uid://loonfjvg1o4b"]
+
+[ext_resource type="Texture2D" uid="uid://dxa5l056wma0k" path="res://icon.svg" id="1_4stum"]
+[ext_resource type="Script" path="res://player.gd" id="1_h2x1q"]
+[ext_resource type="PackedScene" uid="uid://cvf8hkkq3qdyn" path="res://dialogue.tscn" id="3_2o1nl"]
+
+[node name="Main" type="Node2D"]
+
+[node name="Player" type="CharacterBody2D" parent="."]
+modulate = Color(0, 0, 1, 1)
+script = ExtResource("1_h2x1q")
+
+[node name="Icon" type="Sprite2D" parent="Player"]
+position = Vector2(446, 328)
+texture = ExtResource("1_4stum")
+
+[node name="npc" type="CharacterBody2D" parent="."]
+modulate = Color(1, 0, 0, 1)
+position = Vector2(888, 19)
+
+[node name="Icon" type="Sprite2D" parent="npc"]
+position = Vector2(108, 409)
+texture = ExtResource("1_4stum")
+
+[node name="dialogue" parent="." instance=ExtResource("3_2o1nl")]
+d_file = "res://dialogue/npc dialogue/npc.json"

@@ -1,0 +1,93 @@
+[gd_scene load_steps=12 format=3 uid="uid://bxghk7q4wr03d"]
+
+[ext_resource type="Script" path="res://scenes/enemies/red_eyed_wonder/red_eyed_wonder.gd" id="1_1h0u2"]
+[ext_resource type="Texture2D" uid="uid://k4mc8ea1828t" path="res://assets/enemies/red_eyed_wonder/default.png" id="1_yr7h3"]
+[ext_resource type="Script" path="res://scenes/state/state_machine.gd" id="3_my72i"]
+[ext_resource type="Script" path="res://scenes/enemies/red_eyed_wonder/states/enemy_idle.gd" id="4_4ahhw"]
+[ext_resource type="Script" path="res://scenes/enemies/red_eyed_wonder/states/enemy_follow.gd" id="5_38k23"]
+
+[sub_resource type="Gradient" id="Gradient_q2p00"]
+offsets = PackedFloat32Array(0.0266667, 0.473333, 1)
+colors = PackedColorArray(0.533324, 1.09497e-06, 2.88785e-07, 1, 1, 1, 1, 1, 0, 0, 0, 0)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_tcj0m"]
+atlas = ExtResource("1_yr7h3")
+region = Rect2(0, 0, 8, 8)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_id7ry"]
+atlas = ExtResource("1_yr7h3")
+region = Rect2(8, 0, 8, 8)
+
+[sub_resource type="SpriteFrames" id="SpriteFrames_ory2q"]
+animations = [{
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_tcj0m")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_id7ry")
+}],
+"loop": true,
+"name": &"default",
+"speed": 7.0
+}]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_f35d0"]
+size = Vector2(128, 128)
+
+[sub_resource type="CircleShape2D" id="CircleShape2D_wtihn"]
+radius = 400.0
+
+[node name="RedEyedWonder" type="CharacterBody2D" groups=["Enemy"]]
+z_index = 3
+collision_layer = 4
+script = ExtResource("1_1h0u2")
+
+[node name="TrailParticles" type="CPUParticles2D" parent="."]
+emitting = false
+amount = 20
+emission_shape = 3
+emission_rect_extents = Vector2(40, 40)
+spread = 180.0
+gravity = Vector2(0, 0)
+angle_min = -720.0
+angle_max = 720.0
+scale_amount_min = 10.0
+scale_amount_max = 20.0
+color = Color(0.560955, 0.560955, 0.560955, 1)
+color_ramp = SubResource("Gradient_q2p00")
+
+[node name="AnimatedSprite" type="AnimatedSprite2D" parent="."]
+scale = Vector2(16, 16)
+sprite_frames = SubResource("SpriteFrames_ory2q")
+frame_progress = 0.71247
+
+[node name="Collider" type="CollisionShape2D" parent="."]
+shape = SubResource("RectangleShape2D_f35d0")
+
+[node name="DetectionRange" type="Area2D" parent="."]
+collision_layer = 4
+collision_mask = 2
+
+[node name="Collider" type="CollisionShape2D" parent="DetectionRange"]
+shape = SubResource("CircleShape2D_wtihn")
+
+[node name="StateMachine" type="Node" parent="." node_paths=PackedStringArray("initial_state")]
+script = ExtResource("3_my72i")
+initial_state = NodePath("EnemyIdle")
+
+[node name="EnemyIdle" type="Node" parent="StateMachine" node_paths=PackedStringArray("enemy")]
+script = ExtResource("4_4ahhw")
+enemy = NodePath("../..")
+
+[node name="EnemyFollow" type="Node" parent="StateMachine" node_paths=PackedStringArray("enemy")]
+script = ExtResource("5_38k23")
+enemy = NodePath("../..")
+
+[node name="FollowTimer" type="Timer" parent="StateMachine/EnemyFollow"]
+wait_time = 0.3
+
+[connection signal="body_entered" from="DetectionRange" to="StateMachine/EnemyIdle" method="_on_detection_range_body_entered"]
+[connection signal="body_entered" from="DetectionRange" to="StateMachine/EnemyFollow" method="_on_detection_range_body_entered"]
+[connection signal="body_exited" from="DetectionRange" to="StateMachine/EnemyFollow" method="_on_detection_range_body_exited"]
+[connection signal="timeout" from="StateMachine/EnemyFollow/FollowTimer" to="StateMachine/EnemyFollow" method="_on_follow_timer_timeout"]

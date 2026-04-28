@@ -1,0 +1,16 @@
+[gd_scene load_steps=3 format=3 uid="uid://cqmr0cocqqy31"]
+
+[ext_resource type="Texture2D" uid="uid://dt5hvud3u0ut4" path="res://scenes/objects/stick/stick.webp" id="1_r0x0y"]
+
+[sub_resource type="PhysicsMaterial" id="PhysicsMaterial_satfb"]
+bounce = 0.4
+
+[node name="Stick" type="RigidBody2D"]
+physics_material_override = SubResource("PhysicsMaterial_satfb")
+
+[node name="Stick" type="Sprite2D" parent="."]
+scale = Vector2(0.2, 0.2)
+texture = ExtResource("1_r0x0y")
+
+[node name="Collider" type="CollisionPolygon2D" parent="."]
+polygon = PackedVector2Array(13, -41, 18, -40, 15, -18, 28, -28, 46, -51, 51, -47, 35, -24, 22, -11, 8, -1, -3, 14, 11, 11, 13, 18, -13, 26, -20, 34, -41, 51, -51, 40, -35, 29, -23, 19, -7, -1, 3, -10)

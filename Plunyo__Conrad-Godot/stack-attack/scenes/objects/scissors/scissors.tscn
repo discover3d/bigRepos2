@@ -1,0 +1,13 @@
+[gd_scene load_steps=2 format=3 uid="uid://wqjh16bfoyl8"]
+
+[ext_resource type="Texture2D" uid="uid://lj03yrn306n6" path="res://scenes/objects/scissors/scissors.png" id="1_hicom"]
+
+[node name="Scissors" type="RigidBody2D"]
+position = Vector2(-1, 0)
+
+[node name="Scissors" type="Sprite2D" parent="."]
+scale = Vector2(0.2, 0.2)
+texture = ExtResource("1_hicom")
+
+[node name="Collider" type="CollisionPolygon2D" parent="."]
+polygon = PackedVector2Array(-25, -48, 0, -12, 25, -47, 27, -46, 28, -40, 26, -33, 23, -24, 6, -2, 19, 14, 24, 16, 34, 15, 40, 17, 46, 21, 50, 30, 50, 36, 47, 43, 39, 47, 29, 45, 5, 11, 0, 4, -5, 10, -28, 43, -35, 47, -42, 46, -51, 37, -51, 29, -43, 18, -34, 15, -23, 16, -19, 13, -7, -1, -25, -27, -27, -34, -27, -46)

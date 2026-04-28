@@ -1,0 +1,54 @@
+[gd_scene load_steps=5 format=3 uid="uid://c18djbs18l03f"]
+
+[ext_resource type="Script" path="res://enemies/enemy/enemy.gd" id="1_n8x66"]
+[ext_resource type="Texture2D" uid="uid://ojd671jdc58b" path="res://enemies/shared_enemy_assets/hp_under.png" id="2_f4jkx"]
+[ext_resource type="Texture2D" uid="uid://17a2l7srkue3" path="res://enemies/shared_enemy_assets/hp_progress.png" id="4_q4swc"]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_v52ka"]
+size = Vector2(40, 40)
+
+[node name="Enemy" type="PathFollow2D"]
+
+[node name="Enemy" type="CharacterBody2D" parent="." node_paths=PackedStringArray("path_follow") groups=["Enemy"]]
+collision_layer = 4
+collision_mask = 2
+script = ExtResource("1_n8x66")
+path_follow = NodePath("..")
+
+[node name="ColorRect" type="ColorRect" parent="Enemy"]
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -20.0
+offset_top = -20.0
+offset_right = 20.0
+offset_bottom = 20.0
+grow_horizontal = 2
+grow_vertical = 2
+color = Color(0.442501, 9.3855e-07, 2.16588e-07, 1)
+
+[node name="Collider" type="CollisionShape2D" parent="Enemy"]
+shape = SubResource("RectangleShape2D_v52ka")
+
+[node name="HealthBarAnchor" type="Node2D" parent="Enemy"]
+
+[node name="HealthBar" type="TextureProgressBar" parent="Enemy/HealthBarAnchor"]
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -96.0
+offset_top = -136.0
+offset_right = 49.0
+offset_bottom = 9.0
+grow_horizontal = 2
+grow_vertical = 2
+scale = Vector2(1.5, 1.5)
+value = 100.0
+texture_under = ExtResource("2_f4jkx")
+texture_progress = ExtResource("4_q4swc")
+texture_progress_offset = Vector2(0, 15)
+metadata/_edit_use_anchors_ = true

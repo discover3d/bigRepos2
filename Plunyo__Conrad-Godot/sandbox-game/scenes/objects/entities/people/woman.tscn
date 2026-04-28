@@ -1,0 +1,147 @@
+[gd_scene load_steps=9 format=3 uid="uid://3xyk8g7x6mmw"]
+
+[ext_resource type="Texture2D" uid="uid://be0ermo6tkwwn" path="res://assets/Characters/Player female/female_arm.png" id="1_j7elg"]
+[ext_resource type="Texture2D" uid="uid://dy831h03i7wr5" path="res://assets/Characters/Player female/female_body.png" id="2_5b4vp"]
+[ext_resource type="Texture2D" uid="uid://xytbejyjgnf3" path="res://assets/Characters/Player female/female_head.png" id="3_um7jr"]
+[ext_resource type="Texture2D" uid="uid://bqnib4nkasjxq" path="res://assets/Characters/Player female/female_leg.png" id="4_p2hr6"]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_23d5g"]
+size = Vector2(66, 28)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_jf0lx"]
+size = Vector2(20, 56)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_b4c4u"]
+size = Vector2(44, 60)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_7bpfg"]
+size = Vector2(64, 64)
+
+[node name="Woman" type="Node2D"]
+
+[node name="Joints" type="Node2D" parent="."]
+
+[node name="Legs" type="Node2D" parent="Joints"]
+
+[node name="Left" type="PinJoint2D" parent="Joints/Legs"]
+position = Vector2(-11, 38)
+scale = Vector2(0.5, 0.5)
+node_a = NodePath("../../../Limbs/Body")
+node_b = NodePath("../../../Limbs/Legs/LeftLeg")
+
+[node name="Right" type="PinJoint2D" parent="Joints/Legs"]
+position = Vector2(11, 38)
+scale = Vector2(0.5, 0.5)
+node_a = NodePath("../../../Limbs/Body")
+node_b = NodePath("../../../Limbs/Legs/RightLeg")
+
+[node name="Arms" type="Node2D" parent="Joints"]
+
+[node name="Left" type="PinJoint2D" parent="Joints/Arms"]
+position = Vector2(-19, 0)
+scale = Vector2(0.5, 0.5)
+node_a = NodePath("../../../Limbs/Body")
+node_b = NodePath("../../../Limbs/Arms/LeftArm")
+
+[node name="Right" type="PinJoint2D" parent="Joints/Arms"]
+position = Vector2(19, 0)
+scale = Vector2(0.5, 0.5)
+node_a = NodePath("../../../Limbs/Body")
+node_b = NodePath("../../../Limbs/Arms/RightArm")
+
+[node name="Head" type="Node2D" parent="Joints"]
+
+[node name="Head" type="PinJoint2D" parent="Joints/Head"]
+position = Vector2(0, -18)
+scale = Vector2(0.5, 0.5)
+node_a = NodePath("../../../Limbs/Body")
+node_b = NodePath("../../../Limbs/Head/Head")
+
+[node name="Limbs" type="Node2D" parent="."]
+
+[node name="Arms" type="Node2D" parent="Limbs"]
+
+[node name="RightArm" type="RigidBody2D" parent="Limbs/Arms" groups=["Object"]]
+position = Vector2(40, 0)
+collision_layer = 16
+collision_mask = 3
+angular_damp = 10.0
+
+[node name="Collider" type="CollisionShape2D" parent="Limbs/Arms/RightArm"]
+shape = SubResource("RectangleShape2D_23d5g")
+
+[node name="FemaleRightArm" type="Sprite2D" parent="Limbs/Arms/RightArm"]
+rotation = -1.5708
+texture = ExtResource("1_j7elg")
+
+[node name="LeftArm" type="RigidBody2D" parent="Limbs/Arms" groups=["Object"]]
+position = Vector2(-40, 0)
+collision_layer = 16
+collision_mask = 3
+angular_damp = 10.0
+
+[node name="Collider" type="CollisionShape2D" parent="Limbs/Arms/LeftArm"]
+shape = SubResource("RectangleShape2D_23d5g")
+
+[node name="FemaleLeftArm" type="Sprite2D" parent="Limbs/Arms/LeftArm"]
+rotation = 1.5708
+texture = ExtResource("1_j7elg")
+
+[node name="Legs" type="Node2D" parent="Limbs"]
+
+[node name="LeftLeg" type="RigidBody2D" parent="Limbs/Legs" groups=["Object"]]
+position = Vector2(-11, 64)
+collision_layer = 16
+collision_mask = 15
+angular_damp = 10.0
+
+[node name="Collider" type="CollisionShape2D" parent="Limbs/Legs/LeftLeg"]
+shape = SubResource("RectangleShape2D_jf0lx")
+
+[node name="FemaleLeftLeg" type="Sprite2D" parent="Limbs/Legs/LeftLeg"]
+rotation = -3.14159
+scale = Vector2(0.7, 1)
+texture = ExtResource("4_p2hr6")
+
+[node name="RightLeg" type="RigidBody2D" parent="Limbs/Legs" groups=["Object"]]
+position = Vector2(11, 64)
+collision_layer = 16
+collision_mask = 15
+angular_damp = 10.0
+
+[node name="Collider" type="CollisionShape2D" parent="Limbs/Legs/RightLeg"]
+shape = SubResource("RectangleShape2D_jf0lx")
+
+[node name="FemaleRightLeg" type="Sprite2D" parent="Limbs/Legs/RightLeg"]
+position = Vector2(-9.53674e-07, 0)
+rotation = -3.14159
+scale = Vector2(0.7, 1)
+texture = ExtResource("4_p2hr6")
+
+[node name="Body" type="RigidBody2D" parent="Limbs" groups=["Object"]]
+position = Vector2(0, 11)
+collision_layer = 8
+collision_mask = 15
+collision_priority = 2.0
+angular_damp = 40.0
+
+[node name="Collider" type="CollisionShape2D" parent="Limbs/Body"]
+shape = SubResource("RectangleShape2D_b4c4u")
+
+[node name="FemaleBody" type="Sprite2D" parent="Limbs/Body"]
+texture = ExtResource("2_5b4vp")
+
+[node name="Head" type="Node2D" parent="Limbs"]
+
+[node name="Head" type="RigidBody2D" parent="Limbs/Head" groups=["Object"]]
+position = Vector2(0, -50)
+collision_layer = 4
+collision_mask = 15
+angular_damp = 40.0
+
+[node name="Collider" type="CollisionShape2D" parent="Limbs/Head/Head"]
+shape = SubResource("RectangleShape2D_7bpfg")
+
+[node name="FemaleHead" type="Sprite2D" parent="Limbs/Head/Head"]
+position = Vector2(7, 4)
+texture = ExtResource("3_um7jr")

@@ -1,0 +1,109 @@
+[gd_scene load_steps=10 format=3 uid="uid://bprk40a6ngoy4"]
+
+[ext_resource type="Script" path="res://Scripts/Enemy/enemy.gd" id="1_c0wvn"]
+[ext_resource type="Shader" path="res://Scripts/Enemy/enemy.gdshader" id="2_e2ieu"]
+[ext_resource type="Texture2D" uid="uid://dfrn0b003alln" path="res://Assets/Enemy.png" id="3_n6pmv"]
+
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_c5fvh"]
+resource_local_to_scene = true
+shader = ExtResource("2_e2ieu")
+shader_parameter/flash_color = Color(1, 1, 1, 1)
+shader_parameter/flash_value = 0.0
+
+[sub_resource type="CircleShape2D" id="CircleShape2D_3e18w"]
+radius = 20.0
+
+[sub_resource type="CircleShape2D" id="CircleShape2D_yar38"]
+radius = 400.0
+
+[sub_resource type="Animation" id="Animation_hf2up"]
+length = 0.001
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("Sprite:material:shader_parameter/flash_value")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 0,
+"values": [0.0]
+}
+tracks/1/type = "value"
+tracks/1/imported = false
+tracks/1/enabled = true
+tracks/1/path = NodePath(".:modulate")
+tracks/1/interp = 1
+tracks/1/loop_wrap = true
+tracks/1/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 0,
+"values": [Color(1, 1, 1, 1)]
+}
+
+[sub_resource type="Animation" id="Animation_kslew"]
+resource_name = "die"
+length = 0.3
+step = 0.01
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("Sprite:material:shader_parameter/flash_value")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0, 0.11, 0.21),
+"transitions": PackedFloat32Array(1, 1, 1),
+"update": 0,
+"values": [0.0, 1.0, 0.0]
+}
+tracks/1/type = "value"
+tracks/1/imported = false
+tracks/1/enabled = true
+tracks/1/path = NodePath(".:modulate")
+tracks/1/interp = 1
+tracks/1/loop_wrap = true
+tracks/1/keys = {
+"times": PackedFloat32Array(0.21, 0.3),
+"transitions": PackedFloat32Array(1, 1),
+"update": 0,
+"values": [Color(1, 1, 1, 1), Color(1, 1, 1, 0)]
+}
+
+[sub_resource type="AnimationLibrary" id="AnimationLibrary_ijeul"]
+_data = {
+"RESET": SubResource("Animation_hf2up"),
+"die": SubResource("Animation_kslew")
+}
+
+[node name="Enemy" type="CharacterBody2D" groups=["Enemy"]]
+collision_layer = 4
+collision_mask = 7
+script = ExtResource("1_c0wvn")
+
+[node name="Sprite" type="Sprite2D" parent="."]
+material = SubResource("ShaderMaterial_c5fvh")
+scale = Vector2(0.5, 0.5)
+texture = ExtResource("3_n6pmv")
+
+[node name="Collider" type="CollisionShape2D" parent="."]
+shape = SubResource("CircleShape2D_3e18w")
+
+[node name="DetectionRange" type="Area2D" parent="."]
+collision_layer = 4
+collision_mask = 2
+
+[node name="Collider" type="CollisionShape2D" parent="DetectionRange"]
+shape = SubResource("CircleShape2D_yar38")
+
+[node name="Animations" type="AnimationPlayer" parent="."]
+libraries = {
+"": SubResource("AnimationLibrary_ijeul")
+}
+
+[node name="Navigation" type="NavigationAgent2D" parent="."]
+navigation_layers = 7
+
+[connection signal="body_entered" from="DetectionRange" to="." method="_on_detection_range_body_entered"]

@@ -1,0 +1,18 @@
+[gd_scene format=3 uid="uid://6qcffglyaspa"]
+
+[node name="UI" type="Control"]
+layout_mode = 3
+anchors_preset = 0
+offset_right = 40.0
+offset_bottom = 40.0
+mouse_filter = 2
+
+[node name="HitRect" type="ColorRect" parent="."]
+visible = false
+layout_mode = 0
+offset_left = -878.0
+offset_top = -555.0
+offset_right = 2836.0
+offset_bottom = 1698.0
+mouse_filter = 2
+color = Color(0.803922, 0.0313726, 0.117647, 0.266667)

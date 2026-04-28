@@ -1,0 +1,48 @@
+[gd_scene load_steps=11 format=3 uid="uid://dmktjamr686m2"]
+
+[ext_resource type="Script" path="res://scripts/autoloads/SoundMgr.gd" id="1_6yfp2"]
+[ext_resource type="AudioStream" uid="uid://bd8quh7rscykt" path="res://assets/audio/zombie_death.ogg" id="2_tjyhh"]
+[ext_resource type="AudioStream" uid="uid://bqm6b5do12vm8" path="res://assets/audio/zombie_hurt1.ogg" id="3_0cbn1"]
+[ext_resource type="AudioStream" uid="uid://gsqauiy4pndt" path="res://assets/audio/zombie_hurt2.ogg" id="4_bhjur"]
+[ext_resource type="AudioStream" uid="uid://bx5f7kf2rscjo" path="res://assets/audio/player_hurt.mp3" id="5_y1f42"]
+[ext_resource type="AudioStream" uid="uid://da6h5fak71vud" path="res://assets/audio/sawcon_equip.wav" id="6_yatuo"]
+[ext_resource type="AudioStream" uid="uid://dy6oorfubfi8c" path="res://assets/audio/game_music.mp3" id="7_3mn22"]
+[ext_resource type="AudioStream" uid="uid://maggxxh25gix" path="res://assets/audio/sword_equip.mp3" id="8_cd2rk"]
+[ext_resource type="AudioStream" uid="uid://c1ho730wv6xdm" path="res://assets/audio/sword_attack.mp3" id="9_53bve"]
+[ext_resource type="AudioStream" uid="uid://bublhkbqgbyfx" path="res://assets/audio/sawing.mp3" id="10_ehw2a"]
+
+[node name="SoundMgr" type="Node2D"]
+script = ExtResource("1_6yfp2")
+
+[node name="zombie_death" type="AudioStreamPlayer" parent="."]
+stream = ExtResource("2_tjyhh")
+volume_db = -5.0
+
+[node name="zombie_hurt1" type="AudioStreamPlayer" parent="."]
+stream = ExtResource("3_0cbn1")
+volume_db = -5.0
+
+[node name="zombie_hurt2" type="AudioStreamPlayer" parent="."]
+stream = ExtResource("4_bhjur")
+volume_db = -5.0
+
+[node name="player_hurt" type="AudioStreamPlayer" parent="."]
+stream = ExtResource("5_y1f42")
+volume_db = -5.0
+
+[node name="sawcon_equip" type="AudioStreamPlayer" parent="."]
+stream = ExtResource("6_yatuo")
+volume_db = -5.0
+
+[node name="game_music" type="AudioStreamPlayer" parent="."]
+stream = ExtResource("7_3mn22")
+
+[node name="sword_equip" type="AudioStreamPlayer" parent="."]
+stream = ExtResource("8_cd2rk")
+
+[node name="sword_attack" type="AudioStreamPlayer" parent="."]
+stream = ExtResource("9_53bve")
+
+[node name="sawing" type="AudioStreamPlayer" parent="."]
+stream = ExtResource("10_ehw2a")
+volume_db = 10.0

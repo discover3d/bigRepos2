@@ -1,0 +1,71 @@
+[gd_scene load_steps=7 format=3 uid="uid://cye8l0imvafpw"]
+
+[sub_resource type="GDScript" id="GDScript_fydwd"]
+script/source = "extends RigidBody3D
+
+
+@onready var break_particles = $BreakParticles
+@onready var shape = $Shape
+
+@export var health = 3
+
+var prev_health = health
+
+func _process(delta):
+	if prev_health > health:
+		prev_health = health
+		break_particles.emitting = true
+
+	if health == 0: shape.visible = false
+
+func _on_break_particles_finished():
+	if health == 0:
+		queue_free()
+"
+
+[sub_resource type="CylinderMesh" id="CylinderMesh_2akhp"]
+top_radius = 0.15
+bottom_radius = 0.15
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_dg3s4"]
+albedo_color = Color(0.207631, 0.148717, 1.20327e-08, 1)
+
+[sub_resource type="ConvexPolygonShape3D" id="ConvexPolygonShape3D_rb8oc"]
+points = PackedVector3Array(0.106327, 1.01587, 0.0745752, -0.115851, -1.01587, -0.084099, -0.115851, -1.01587, 0.0745752, -0.115851, 1.01587, -0.084099, 0.106327, -1.01587, -0.084099, 0.0745752, 1.01587, -0.115851, 0.0745752, -1.01587, 0.106327, -0.084099, 1.01587, 0.106327, -0.084099, -1.01587, -0.115851, -0.115851, 1.01587, 0.0745752, -0.084099, 1.01587, -0.115851, -0.084099, -1.01587, 0.106327, 0.0745752, -1.01587, -0.115851, 0.106327, -1.01587, 0.0745752, 0.0745752, 1.01587, 0.106327, 0.106327, 1.01587, -0.084099)
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_v8fv8"]
+albedo_color = Color(0.207843, 0.14902, 0, 1)
+
+[sub_resource type="BoxMesh" id="BoxMesh_8sntl"]
+material = SubResource("StandardMaterial3D_v8fv8")
+size = Vector3(0.1, 0.1, 0.1)
+
+[node name="Stick" type="RigidBody3D" groups=["Stick"]]
+collision_layer = 4
+collision_mask = 7
+script = SubResource("GDScript_fydwd")
+
+[node name="Shape" type="MeshInstance3D" parent="."]
+transform = Transform3D(-4.37114e-08, 1, 0, -1, -4.37114e-08, 0, 0, 0, 1, 0, 0, 0)
+mesh = SubResource("CylinderMesh_2akhp")
+surface_material_override/0 = SubResource("StandardMaterial3D_dg3s4")
+
+[node name="Collider" type="CollisionShape3D" parent="."]
+transform = Transform3D(-4.37114e-08, 1, 0, -1, -4.37114e-08, 0, 0, 0, 1, 0, 0, 0)
+shape = SubResource("ConvexPolygonShape3D_rb8oc")
+
+[node name="BreakParticles" type="CPUParticles3D" parent="."]
+emitting = false
+amount = 40
+lifetime = 0.2
+one_shot = true
+mesh = SubResource("BoxMesh_8sntl")
+emission_shape = 3
+emission_box_extents = Vector3(1, 0.07, 0.07)
+spread = 180.0
+gravity = Vector3(0, -9.87, 0)
+initial_velocity_min = 1.0
+initial_velocity_max = 3.0
+color = Color(0.207843, 0.14902, 0, 1)
+
+[connection signal="finished" from="BreakParticles" to="." method="_on_break_particles_finished"]

@@ -1,0 +1,28 @@
+[gd_scene load_steps=3 format=3 uid="uid://cilxrkdar00pw"]
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_7tdgq"]
+bg_color = Color(0, 0, 0, 0.27451)
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_q48ah"]
+bg_color = Color(0.129412, 0.513726, 0.611765, 0.52549)
+
+[node name="UI" type="CanvasLayer"]
+
+[node name="SoulBar" type="ProgressBar" parent="."]
+custom_minimum_size = Vector2(800, 30)
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -400.0
+offset_top = -309.0
+offset_right = 400.0
+offset_bottom = -279.0
+grow_horizontal = 2
+grow_vertical = 2
+size_flags_horizontal = 4
+size_flags_vertical = 4
+theme_override_styles/background = SubResource("StyleBoxFlat_7tdgq")
+theme_override_styles/fill = SubResource("StyleBoxFlat_q48ah")
+value = 100.0

@@ -1,0 +1,17 @@
+[gd_scene load_steps=4 format=3 uid="uid://c6uw0q2tivfq2"]
+
+[ext_resource type="Texture2D" uid="uid://qj6tdeayp1ru" path="res://assets/ui/hp_under.png" id="1_35exk"]
+[ext_resource type="Texture2D" uid="uid://ba6vhq3ukcc4n" path="res://assets/ui/hp_progress.png" id="2_8x2xe"]
+[ext_resource type="Script" path="res://scripts/ui/health_bar.gd" id="3_dfhhg"]
+
+[node name="HealthBar" type="TextureProgressBar"]
+offset_left = -72.5
+offset_top = -56.0
+offset_right = 72.5
+offset_bottom = 89.0
+value = 100.0
+texture_under = ExtResource("1_35exk")
+texture_progress = ExtResource("2_8x2xe")
+texture_progress_offset = Vector2(0, 15)
+radial_center_offset = Vector2(5, 0)
+script = ExtResource("3_dfhhg")

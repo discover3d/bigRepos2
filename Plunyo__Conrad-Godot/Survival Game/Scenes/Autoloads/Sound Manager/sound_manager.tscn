@@ -1,0 +1,10 @@
+[gd_scene load_steps=3 format=3 uid="uid://bsgps6wr4ykof"]
+
+[ext_resource type="Script" path="res://Scenes/Autoloads/Sound Manager/SoundManager.gd" id="1_iplso"]
+[ext_resource type="AudioStream" uid="uid://b5o5gac7ha1rf" path="res://Assets/Audio/Weapons/WeaponSwitch.wav" id="2_5ecvr"]
+
+[node name="SoundManager" type="Node"]
+script = ExtResource("1_iplso")
+
+[node name="WeaponSwitch" type="AudioStreamPlayer" parent="."]
+stream = ExtResource("2_5ecvr")

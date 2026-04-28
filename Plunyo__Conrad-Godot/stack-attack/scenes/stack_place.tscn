@@ -1,0 +1,58 @@
+[gd_scene load_steps=5 format=3 uid="uid://bn2y5r2geiqf5"]
+
+[ext_resource type="Script" path="res://scenes/stack_place.gd" id="1_rscgl"]
+
+[sub_resource type="CircleShape2D" id="CircleShape2D_ef8r8"]
+radius = 1.0
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_2mtfu"]
+size = Vector2(1152, 40)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_uwlvv"]
+size = Vector2(20, 648)
+
+[node name="StackPlace" type="Node2D"]
+script = ExtResource("1_rscgl")
+
+[node name="ObjectContainer" type="Node2D" parent="."]
+
+[node name="Selector" type="Area2D" parent="."]
+
+[node name="Collider" type="CollisionShape2D" parent="Selector"]
+shape = SubResource("CircleShape2D_ef8r8")
+
+[node name="Borders" type="Node2D" parent="."]
+
+[node name="Floor" type="StaticBody2D" parent="Borders"]
+position = Vector2(0, 608)
+
+[node name="Texture" type="ColorRect" parent="Borders/Floor"]
+offset_right = 1152.0
+offset_bottom = 40.0
+color = Color(0.537011, 0.537011, 0.537011, 1)
+
+[node name="Collider" type="CollisionShape2D" parent="Borders/Floor"]
+position = Vector2(576, 20)
+shape = SubResource("RectangleShape2D_2mtfu")
+
+[node name="LeftWall" type="StaticBody2D" parent="Borders"]
+position = Vector2(1, 0)
+
+[node name="Collider" type="CollisionShape2D" parent="Borders/LeftWall"]
+position = Vector2(-10, 324)
+shape = SubResource("RectangleShape2D_uwlvv")
+
+[node name="RightWall" type="StaticBody2D" parent="Borders"]
+position = Vector2(1171, 0)
+
+[node name="Collider" type="CollisionShape2D" parent="Borders/RightWall"]
+position = Vector2(-10, 324)
+shape = SubResource("RectangleShape2D_uwlvv")
+
+[node name="SpawnTimer" type="Timer" parent="."]
+wait_time = 0.5
+autostart = true
+
+[connection signal="body_entered" from="Selector" to="." method="_on_selector_body_entered"]
+[connection signal="body_exited" from="Selector" to="." method="_on_selector_body_exited"]
+[connection signal="timeout" from="SpawnTimer" to="." method="_on_spawn_timer_timeout"]

@@ -1,0 +1,15 @@
+Control
+Node3D
+Marker3D
+CPUParticles3D
+AnimationPlayer
+AudioStreamPlayer
+Node
+GPUParticles3D
+Area3D
+CollisionPolygon3D
+StaticBody3D
+MeshInstance3D
+RigidBody3D
+Generic6DOFJoint3D
+CanvasLayer

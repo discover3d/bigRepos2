@@ -1,0 +1,75 @@
+[gd_scene load_steps=6 format=3 uid="uid://dry18gippvoep"]
+
+[ext_resource type="Texture2D" uid="uid://0kh7uppmuvv8" path="res://assets/weapons/boomerang.png" id="1_4wycm"]
+[ext_resource type="Script" path="res://scripts/weapons/boomerang.gd" id="1_y0mbc"]
+
+[sub_resource type="Animation" id="Animation_4upik"]
+resource_name = "attack"
+step = 0.01
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("Boomerang:position")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0, 0.4, 1),
+"transitions": PackedFloat32Array(1, 1.8, 1),
+"update": 0,
+"values": [Vector2(16, -45), Vector2(16, -800), Vector2(16, -45)]
+}
+tracks/1/type = "value"
+tracks/1/imported = false
+tracks/1/enabled = true
+tracks/1/path = NodePath("HitRange/CollisionShape2D:position")
+tracks/1/interp = 1
+tracks/1/loop_wrap = true
+tracks/1/keys = {
+"times": PackedFloat32Array(0, 0.0001, 0.4, 1, 1.0001),
+"transitions": PackedFloat32Array(1, 1, 1.8, 1, 1),
+"update": 0,
+"values": [Vector2(0, 0), Vector2(0, 0), Vector2(0, -745), Vector2(0, 0), Vector2(0, 0)]
+}
+tracks/2/type = "value"
+tracks/2/imported = false
+tracks/2/enabled = true
+tracks/2/path = NodePath("Boomerang:rotation")
+tracks/2/interp = 1
+tracks/2/loop_wrap = true
+tracks/2/keys = {
+"times": PackedFloat32Array(0, 1),
+"transitions": PackedFloat32Array(1, 1),
+"update": 0,
+"values": [0.0, 37.6991]
+}
+
+[sub_resource type="AnimationLibrary" id="AnimationLibrary_s0b0i"]
+_data = {
+"attack": SubResource("Animation_4upik")
+}
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_hk75j"]
+size = Vector2(50, 50)
+
+[node name="Boomerang" type="Node2D"]
+script = ExtResource("1_y0mbc")
+
+[node name="Boomerang" type="Sprite2D" parent="."]
+position = Vector2(16, -45)
+rotation = 37.6991
+scale = Vector2(0.1, 0.1)
+texture = ExtResource("1_4wycm")
+flip_h = true
+
+[node name="Animations" type="AnimationPlayer" parent="."]
+libraries = {
+"": SubResource("AnimationLibrary_s0b0i")
+}
+
+[node name="HitRange" type="Area2D" parent="."]
+position = Vector2(23, -46)
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="HitRange"]
+shape = SubResource("RectangleShape2D_hk75j")
+
+[connection signal="body_entered" from="HitRange" to="." method="_on_hit_range_body_entered"]

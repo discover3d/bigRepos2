@@ -1,0 +1,63 @@
+[gd_scene load_steps=8 format=3 uid="uid://bqmwrulwrybay"]
+
+[ext_resource type="Texture2D" uid="uid://cb5s502kyit4a" path="res://Assets/Enemy/icon.svg" id="1_2k6ev"]
+[ext_resource type="Script" path="res://Scripts/Enemy/enemy.gd" id="1_x3mjc"]
+[ext_resource type="Texture2D" uid="uid://dtk1fryd5t4u3" path="res://Assets/Enemy/hmmAndAHH.png" id="3_4h36c"]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_e42qy"]
+size = Vector2(128, 128)
+
+[sub_resource type="CompressedTexture2D" id="CompressedTexture2D_rnoja"]
+
+[sub_resource type="CircleShape2D" id="CircleShape2D_crsud"]
+radius = 450.0
+
+[sub_resource type="CircleShape2D" id="CircleShape2D_m6rff"]
+radius = 250.0
+
+[node name="Enemy" type="CharacterBody2D"]
+collision_layer = 4
+script = ExtResource("1_x3mjc")
+
+[node name="Sprite" type="Sprite2D" parent="."]
+texture = ExtResource("1_2k6ev")
+
+[node name="Collider" type="CollisionShape2D" parent="."]
+shape = SubResource("RectangleShape2D_e42qy")
+
+[node name="QuestionMark" type="Sprite2D" parent="."]
+visible = false
+position = Vector2(34, -75)
+scale = Vector2(3, 3)
+texture = SubResource("CompressedTexture2D_rnoja")
+
+[node name="OuterDetectionRange" type="Area2D" parent="."]
+collision_layer = 4
+collision_mask = 2
+
+[node name="Collider" type="CollisionShape2D" parent="OuterDetectionRange"]
+shape = SubResource("CircleShape2D_crsud")
+
+[node name="InnerDetectionRange" type="Area2D" parent="."]
+collision_layer = 4
+collision_mask = 2
+
+[node name="Collider" type="CollisionShape2D" parent="InnerDetectionRange"]
+shape = SubResource("CircleShape2D_m6rff")
+
+[node name="CheckRate" type="Timer" parent="."]
+autostart = true
+
+[node name="WanderTimer" type="Timer" parent="."]
+
+[node name="HmmAndAHH" type="Sprite2D" parent="."]
+position = Vector2(30, -66)
+scale = Vector2(0.3, 0.3)
+texture = ExtResource("3_4h36c")
+hframes = 2
+frame = 1
+
+[connection signal="body_entered" from="OuterDetectionRange" to="." method="_on_outer_detection_range_body_entered"]
+[connection signal="body_exited" from="OuterDetectionRange" to="." method="_on_outer_detection_range_body_exited"]
+[connection signal="timeout" from="CheckRate" to="." method="_on_check_rate_timeout"]
+[connection signal="timeout" from="WanderTimer" to="." method="_on_wander_timer_timeout"]
